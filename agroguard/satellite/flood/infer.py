@@ -160,6 +160,29 @@ def write_flood_json(output=None, checkpoint=None, config=None, chip=None, live=
     return payload
 
 
+def _infer_one(city_id, checkpoint, config, web_dir):
+    from agroguard.satellite.fetch_s1 import fetch_city
+
+    chip, meta = fetch_city(city_id)
+    out = web_dir / f"flood_live_{city_id}.json"
+    payload = write_flood_json(out, checkpoint, config, chip=chip, live=True)
+    payload["city_id"] = city_id
+    payload["city_label"] = meta.get("city_label", city_id)
+    payload["bbox"] = meta.get("bbox")
+    out.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(
+        f"[{city_id}] {payload['method']} flooded={payload['flooded_fraction']:.3f} -> {out}"
+    )
+    return {
+        "id": city_id,
+        "label": payload["city_label"],
+        "flooded_fraction": payload["flooded_fraction"],
+        "file": out.name,
+        "bbox": payload["bbox"],
+        "live_scene": True,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Write the sample flood map JSON.")
     parser.add_argument("--output", type=Path, default=DEFAULT_JSON)
@@ -169,23 +192,50 @@ def main(argv=None):
     parser.add_argument(
         "--live",
         action="store_true",
-        help="Fetch Sebou S1 chip via CDSE then write web/flood_live.json",
+        help="Fetch S1 chip via CDSE then write web/flood_live.json",
+    )
+    parser.add_argument("--city", type=str, default="sebou", help="City id from s1_cities.json")
+    parser.add_argument(
+        "--all-cities",
+        action="store_true",
+        help="Fetch+infer every city in s1_cities.json (uses Processing Units)",
     )
     args = parser.parse_args(argv)
     chip = args.chip
     output = args.output
-    if args.live:
-        from agroguard.satellite.fetch_s1 import DEFAULT_NPZ, fetch_vv_vh, save_chip
+    web_dir = DEFAULT_JSON.parent
 
-        vv, vh, meta = fetch_vv_vh()
-        chip = save_chip(DEFAULT_NPZ, vv, vh, meta)
-        print(f"fetched coverage={meta['coverage']:.2f} -> {chip}")
+    if args.all_cities:
+        from agroguard.satellite.fetch_s1 import load_cities
+
+        index = []
+        for city_id in load_cities()["cities"]:
+            index.append(_infer_one(city_id, args.checkpoint, args.config, web_dir))
+        index_path = web_dir / "flood_cities.json"
+        index_path.write_text(json.dumps({"cities": index}, indent=2), encoding="utf-8")
+        # Default map = first city (or sebou if present)
+        preferred = next((c for c in index if c["id"] == "sebou"), index[0])
+        LIVE_JSON.write_text(
+            (web_dir / preferred["file"]).read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        print(f"Index -> {index_path} ({len(index)} cities). Active map -> {LIVE_JSON.name}")
+        return
+
+    if args.live:
+        from agroguard.satellite.fetch_s1 import fetch_city
+
+        chip, meta = fetch_city(args.city)
+        print(f"fetched [{args.city}] coverage={meta['coverage']:.2f} -> {chip}")
         if output == DEFAULT_JSON:
-            output = LIVE_JSON
+            output = LIVE_JSON if args.city == "sebou" else web_dir / f"flood_live_{args.city}.json"
     payload = write_flood_json(
         output, args.checkpoint, args.config, chip=chip, live=bool(args.live or chip)
     )
-    print(f"{payload['method']}  flooded={payload['flooded_fraction']:.3f}  -> {args.output}")
+    if args.live or chip:
+        payload["city_id"] = args.city
+        Path(output).write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(f"{payload['method']}  flooded={payload['flooded_fraction']:.3f}  -> {output}")
 
 
 if __name__ == "__main__":

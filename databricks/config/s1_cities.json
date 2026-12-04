@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "crs": "EPSG:4326",
+  "default_size": 256,
+  "default_days": 45,
+  "note": "Small AOIs (~12–15 km) around wholesale-market cities. Not nationwide coverage.",
+  "cities": {
+    "sebou": {
+      "label": "Sebou / Gharb (Kénitra)",
+      "bbox": [-6.50, 34.40, -6.35, 34.52]
+    },
+    "casa": {
+      "label": "Casablanca",
+      "bbox": [-7.70, 33.50, -7.52, 33.62]
+    },
+    "rabat": {
+      "label": "Rabat–Salé",
+      "bbox": [-6.92, 33.96, -6.74, 34.08]
+    },
+    "marrakech": {
+      "label": "Marrakech",
+      "bbox": [-8.08, 31.56, -7.90, 31.68]
+    },
+    "fes": {
+      "label": "Fès",
+      "bbox": [-5.08, 33.98, -4.90, 34.10]
+    },
+    "agadir": {
+      "label": "Agadir / Souss",
+      "bbox": [-9.68, 30.36, -9.50, 30.48]
+    },
+    "tanger": {
+      "label": "Tanger",
+      "bbox": [-5.90, 35.70, -5.72, 35.82]
+    },
+    "oujda": {
+      "label": "Oujda",
+      "bbox": [-1.98, 34.62, -1.80, 34.74]
+    },
+    "meknes": {
+      "label": "Meknès",
+      "bbox": [-5.62, 33.84, -5.44, 33.96]
+    }
+  }
+}

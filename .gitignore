@@ -40,6 +40,8 @@ agroguard/satellite/flood/checkpoints/
 # Live S1 chips downloaded via CDSE Process API
 agroguard/satellite/flood/cache/
 web/flood_live.json
+web/flood_live_*.json
+web/flood_cities.json
 
 # Local PDF slide exports (not part of the product)
 agent-tools-nvidia/

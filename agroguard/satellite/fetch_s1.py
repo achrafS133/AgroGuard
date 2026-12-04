@@ -17,13 +17,30 @@ import numpy as np
 import requests
 from PIL import Image
 
-from agroguard.satellite.sentinel_hub import fetch_access_token
+import json
+
+from agroguard.satellite.sentinel_hub import REPO_ROOT, fetch_access_token
 
 # CDSE Process API (docs use /api/v1/process)
 PROCESS_URL = "https://sh.dataspace.copernicus.eu/process/v1"
 
 # Sebou corridor near Kénitra / Gharb (EPSG:4326)
 DEFAULT_BBOX = (-6.50, 34.40, -6.35, 34.52)
+CITIES_PATH = REPO_ROOT / "databricks" / "config" / "s1_cities.json"
+
+
+def load_cities(path: Optional[Path] = None) -> Dict[str, Any]:
+    cfg_path = Path(path or CITIES_PATH)
+    return json.loads(cfg_path.read_text(encoding="utf-8"))
+
+
+def city_bbox(city_id: str, path: Optional[Path] = None) -> Tuple[str, Sequence[float]]:
+    cities = load_cities(path)["cities"]
+    if city_id not in cities:
+        known = ", ".join(sorted(cities))
+        raise KeyError(f"Unknown city '{city_id}'. Choose one of: {known}")
+    entry = cities[city_id]
+    return entry["label"], list(entry["bbox"])
 
 # Encode linear gamma0 into 8-bit RGB (R=VV, G=VH).
 # Scales chosen so typical IW land sits mid/high and open water stays dark.
@@ -162,22 +179,66 @@ def save_chip(
     return path
 
 
+def fetch_city(
+    city_id: str,
+    size: int = 256,
+    days: int = 45,
+    output_dir: Optional[Path] = None,
+) -> Tuple[Path, Dict[str, Any]]:
+    label, bbox = city_bbox(city_id)
+    vv, vh, meta = fetch_vv_vh(bbox=bbox, size=size, days=days)
+    meta["city_id"] = city_id
+    meta["city_label"] = label
+    out_dir = Path(output_dir or CACHE_DIR)
+    out = save_chip(out_dir / f"{city_id}.npz", vv, vh, meta)
+    return out, meta
+
+
 def main(argv: Optional[Sequence[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Fetch Morocco S1 VV/VH chip via CDSE")
-    parser.add_argument("--output", type=Path, default=DEFAULT_NPZ)
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--size", type=int, default=256)
     parser.add_argument("--days", type=int, default=45)
+    parser.add_argument("--city", type=str, default=None, help="City id from s1_cities.json")
+    parser.add_argument("--all-cities", action="store_true", help="Fetch every city AOI")
     parser.add_argument(
         "--bbox",
         type=float,
         nargs=4,
         metavar=("WEST", "SOUTH", "EAST", "NORTH"),
-        default=list(DEFAULT_BBOX),
-        help="EPSG:4326 bbox",
+        default=None,
+        help="EPSG:4326 bbox (overrides --city)",
     )
     args = parser.parse_args(argv)
-    vv, vh, meta = fetch_vv_vh(bbox=args.bbox, size=args.size, days=args.days)
-    out = save_chip(args.output, vv, vh, meta)
+
+    if args.all_cities:
+        cities = load_cities()["cities"]
+        for city_id in cities:
+            out, meta = fetch_city(city_id, size=args.size, days=args.days)
+            print(
+                f"OK [{city_id}] coverage={meta['coverage']:.2f} "
+                f"flood_proxy_vh_mean={meta['vh_mean']:.3f} -> {out}"
+            )
+        print(f"Done — {len(cities)} cities. Watch CDSE Processing Units.")
+        return
+
+    if args.city:
+        label, bbox = city_bbox(args.city)
+        vv, vh, meta = fetch_vv_vh(bbox=bbox, size=args.size, days=args.days)
+        meta["city_id"] = args.city
+        meta["city_label"] = label
+        out = save_chip(args.output or (CACHE_DIR / f"{args.city}.npz"), vv, vh, meta)
+        print(
+            f"OK — {label}  coverage={meta['coverage']:.2f}  "
+            f"vv_mean={meta['vv_mean']:.3f} vh_mean={meta['vh_mean']:.3f}  -> {out}"
+        )
+        print(f"     window {meta['time_from']} .. {meta['time_to']}  bbox={meta['bbox']}")
+        return
+
+    bbox = args.bbox or list(DEFAULT_BBOX)
+    output = args.output or DEFAULT_NPZ
+    vv, vh, meta = fetch_vv_vh(bbox=bbox, size=args.size, days=args.days)
+    out = save_chip(output, vv, vh, meta)
     print(
         f"OK — chip {vv.shape[0]}x{vv.shape[1]}  "
         f"vv_mean={vv.mean():.3f} vh_mean={vh.mean():.3f}  "
