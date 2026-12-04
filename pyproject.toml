@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agroguard"
+version = "0.1.0"
+description = "AI-driven Food Security Platform for monitoring & forecasting food prices in Morocco"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+dependencies = [
+    "requests>=2.28",
+    "prophet>=1.1",
+    "mlflow>=2.8",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+satellite = [
+    "numpy>=1.23",
+    "torch>=2.1",
+    "segmentation-models-pytorch>=0.3",
+]
+
+# Entry-points referenced by the Databricks python_wheel_task in workflow_config.json
+[project.scripts]
+detect_anomalies      = "agroguard.anomaly_detection:detect_food_stress_alerts"
+train_forecasts       = "agroguard.ml_forecasting:train_all_commodities"
+ingest_global_indices = "agroguard.ingestion_global_indices:ingest_global_indices"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agroguard*"]
+
+[tool.setuptools.package-data]
+agroguard = ["satellite/flood/config.yaml", "satellite/flood/sample/*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

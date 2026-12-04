@@ -1,0 +1,130 @@
+{
+    "name": "AgroGuard_EndToEnd_Pipeline",
+    "tags": {
+        "project": "AgroGuard",
+        "team": "data_engineering"
+    },
+    "tasks": [
+        {
+            "task_key": "Setup_Governance",
+            "description": "Create Unity Catalog schemas, tables, RLS, and grants",
+            "sql_task": {
+                "file": {
+                    "path": "/AgroGuard/setup_unity_catalog.sql"
+                }
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Ingest_Global_Indices",
+            "description": "Fetch FAO / World Bank commodity indices into Gold tables",
+            "depends_on": [
+                { "task_key": "Setup_Governance" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/ingestion_global_indices"
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Ingest_And_OCR",
+            "description": "Autoloader + Azure AI Document Intelligence OCR → Bronze",
+            "depends_on": [
+                { "task_key": "Setup_Governance" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/ingestion_bronze"
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Transform_Silver_Gold",
+            "description": "Streaming Bronze→Silver + batch Silver→Gold with temporal join",
+            "depends_on": [
+                { "task_key": "Ingest_And_OCR" },
+                { "task_key": "Ingest_Global_Indices" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/transformation_silver_gold"
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Anomaly_Detection",
+            "description": "Z-score based food-stress alert detection (MERGE into Gold)",
+            "depends_on": [
+                { "task_key": "Transform_Silver_Gold" }
+            ],
+            "python_wheel_task": {
+                "entry_point": "detect_anomalies",
+                "package_name": "agroguard"
+            },
+            "libraries": [
+                { "whl": "dbfs:/libs/agroguard-0.1.0-py3-none-any.whl" }
+            ],
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Model_Training",
+            "description": "Prophet forecasting for all commodities → gold.price_forecasts",
+            "depends_on": [
+                { "task_key": "Transform_Silver_Gold" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/ml_forecasting"
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Send_Alerts",
+            "description": "Send Teams/email notifications for critical food-stress alerts",
+            "depends_on": [
+                { "task_key": "Anomaly_Detection" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/alerting"
+            },
+            "job_cluster_key": "agro_cluster"
+        },
+        {
+            "task_key": "Table_Maintenance",
+            "description": "OPTIMIZE + VACUUM + ANALYZE all Delta tables",
+            "depends_on": [
+                { "task_key": "Anomaly_Detection" },
+                { "task_key": "Model_Training" }
+            ],
+            "notebook_task": {
+                "notebook_path": "/AgroGuard/table_maintenance"
+            },
+            "job_cluster_key": "agro_cluster"
+        }
+    ],
+    "job_clusters": [
+        {
+            "job_cluster_key": "agro_cluster",
+            "new_cluster": {
+                "spark_version": "14.3.x-scala2.12",
+                "node_type_id": "Standard_DS3_v2",
+                "num_workers": 2,
+                "spark_conf": {
+                    "spark.databricks.delta.optimizeWrite.enabled": "true",
+                    "spark.databricks.delta.autoCompact.enabled": "true"
+                },
+                "custom_tags": {
+                    "project": "AgroGuard"
+                }
+            }
+        }
+    ],
+    "trigger": {
+        "pause_status": "UNPAUSED",
+        "periodic": {
+            "interval": 1,
+            "unit": "DAYS"
+        }
+    },
+    "email_notifications": {
+        "on_failure": ["REPLACE_WITH_YOUR_TEAM_EMAIL@your-org.com"]
+    },
+    "max_concurrent_runs": 1
+}

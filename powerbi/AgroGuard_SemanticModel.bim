@@ -1,0 +1,257 @@
+{
+  "name": "AgroGuard Food Security",
+  "compatibilityLevel": 1567,
+  "description": "Semantic model for AgroGuard Food Security Command Center. Connects to Databricks SQL via DirectQuery against the agroguard.bi star-schema views.",
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataSources": [
+      {
+        "name": "Databricks SQL Warehouse",
+        "description": "DirectQuery connection to the Databricks SQL warehouse hosting AgroGuard Gold views",
+        "connectionString": "Provider=MSDASQL;DSN=Databricks_SQL;Catalog=agroguard;Schema=bi",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          { "name": "ConnectionEditUISource", "value": "Databricks" }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "dim_commodity",
+        "description": "Commodity dimension – one row per commodity with category classification",
+        "columns": [
+          { "name": "commodity_key",  "dataType": "string",  "isHidden": true, "sourceColumn": "commodity_key" },
+          { "name": "commodity_name", "dataType": "string",  "sourceColumn": "commodity_name", "summarizeBy": "none" },
+          { "name": "category",       "dataType": "string",  "sourceColumn": "category",       "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.dim_commodity\") in Source" }
+          }
+        ]
+      },
+      {
+        "name": "dim_market",
+        "description": "Market / region dimension",
+        "columns": [
+          { "name": "market_key",   "dataType": "string", "isHidden": true, "sourceColumn": "market_key" },
+          { "name": "market_name",  "dataType": "string", "sourceColumn": "market_name", "summarizeBy": "none" },
+          { "name": "region",       "dataType": "string", "sourceColumn": "region",      "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.dim_market\") in Source" }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "description": "Calendar dimension with year/quarter/month/week/day attributes",
+        "columns": [
+          { "name": "date_key",     "dataType": "dateTime", "isKey": true,   "sourceColumn": "date_key" },
+          { "name": "full_date",    "dataType": "dateTime", "sourceColumn": "full_date" },
+          { "name": "year",         "dataType": "int64",    "sourceColumn": "year",         "summarizeBy": "none" },
+          { "name": "quarter",      "dataType": "int64",    "sourceColumn": "quarter",      "summarizeBy": "none" },
+          { "name": "month_num",    "dataType": "int64",    "sourceColumn": "month_num",    "summarizeBy": "none" },
+          { "name": "month_name",   "dataType": "string",   "sourceColumn": "month_name",   "summarizeBy": "none", "sortByColumn": "month_num" },
+          { "name": "week_of_year", "dataType": "int64",    "sourceColumn": "week_of_year", "summarizeBy": "none" },
+          { "name": "day_of_week",  "dataType": "int64",    "sourceColumn": "day_of_week",  "summarizeBy": "none" },
+          { "name": "day_name",     "dataType": "string",   "sourceColumn": "day_name",     "summarizeBy": "none", "sortByColumn": "day_of_week" },
+          { "name": "day_type",     "dataType": "string",   "sourceColumn": "day_type",     "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.dim_date\") in Source" }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar Hierarchy",
+            "levels": [
+              { "name": "Year",    "ordinal": 0, "column": "year" },
+              { "name": "Quarter", "ordinal": 1, "column": "quarter" },
+              { "name": "Month",   "ordinal": 2, "column": "month_name" },
+              { "name": "Day",     "ordinal": 3, "column": "full_date" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "fact_prices",
+        "description": "Daily commodity prices with volatility and global comparison",
+        "columns": [
+          { "name": "date_key",              "dataType": "dateTime", "sourceColumn": "date_key" },
+          { "name": "commodity_key",         "dataType": "string",   "isHidden": true, "sourceColumn": "commodity_key" },
+          { "name": "market_key",            "dataType": "string",   "isHidden": true, "sourceColumn": "market_key" },
+          { "name": "commodity",             "dataType": "string",   "sourceColumn": "commodity",     "summarizeBy": "none" },
+          { "name": "market_name",           "dataType": "string",   "sourceColumn": "market_name",   "summarizeBy": "none" },
+          { "name": "region",                "dataType": "string",   "sourceColumn": "region",        "summarizeBy": "none" },
+          { "name": "min_price",             "dataType": "double",   "sourceColumn": "min_price" },
+          { "name": "max_price",             "dataType": "double",   "sourceColumn": "max_price" },
+          { "name": "avg_price",             "dataType": "double",   "sourceColumn": "avg_price" },
+          { "name": "volatility_index",      "dataType": "double",   "sourceColumn": "volatility_index" },
+          { "name": "global_index_value",    "dataType": "double",   "sourceColumn": "global_index_value" },
+          { "name": "price_to_global_ratio", "dataType": "double",   "sourceColumn": "price_to_global_ratio" }
+        ],
+        "measures": [
+          {
+            "name": "Avg Price",
+            "expression": "AVERAGE(fact_prices[avg_price])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Max Volatility",
+            "expression": "MAX(fact_prices[volatility_index])",
+            "formatString": "#,##0.0000"
+          },
+          {
+            "name": "Price Change %",
+            "expression": "VAR _current = CALCULATE(AVERAGE(fact_prices[avg_price]), LASTDATE(dim_date[date_key]))\nVAR _previous = CALCULATE(AVERAGE(fact_prices[avg_price]), DATEADD(dim_date[date_key], -1, MONTH))\nRETURN DIVIDE(_current - _previous, _previous, 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Observation Count",
+            "expression": "COUNTROWS(fact_prices)",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.fact_prices\") in Source" }
+          }
+        ]
+      },
+      {
+        "name": "fact_alerts",
+        "description": "Food-stress anomaly events with severity classification",
+        "columns": [
+          { "name": "date_key",       "dataType": "dateTime", "sourceColumn": "date_key" },
+          { "name": "commodity_key",  "dataType": "string",   "isHidden": true, "sourceColumn": "commodity_key" },
+          { "name": "market_key",     "dataType": "string",   "isHidden": true, "sourceColumn": "market_key" },
+          { "name": "commodity",      "dataType": "string",   "sourceColumn": "commodity",    "summarizeBy": "none" },
+          { "name": "market_name",    "dataType": "string",   "sourceColumn": "market_name",  "summarizeBy": "none" },
+          { "name": "region",         "dataType": "string",   "sourceColumn": "region",       "summarizeBy": "none" },
+          { "name": "min_price",      "dataType": "double",   "sourceColumn": "min_price" },
+          { "name": "z_score",        "dataType": "double",   "sourceColumn": "z_score" },
+          { "name": "moving_avg",     "dataType": "double",   "sourceColumn": "moving_avg" },
+          { "name": "moving_stddev",  "dataType": "double",   "sourceColumn": "moving_stddev" },
+          { "name": "severity",       "dataType": "string",   "sourceColumn": "severity",     "summarizeBy": "none" }
+        ],
+        "measures": [
+          {
+            "name": "Alert Count",
+            "expression": "COUNTROWS(fact_alerts)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Critical Alerts",
+            "expression": "CALCULATE(COUNTROWS(fact_alerts), fact_alerts[severity] = \"Critical\")",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Peak Z-Score",
+            "expression": "MAX(fact_alerts[z_score])",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.fact_alerts\") in Source" }
+          }
+        ]
+      },
+      {
+        "name": "fact_forecasts",
+        "description": "30-day Prophet price forecasts per commodity",
+        "columns": [
+          { "name": "date_key",          "dataType": "dateTime", "sourceColumn": "date_key" },
+          { "name": "commodity_key",     "dataType": "string",   "isHidden": true, "sourceColumn": "commodity_key" },
+          { "name": "commodity",         "dataType": "string",   "sourceColumn": "commodity",       "summarizeBy": "none" },
+          { "name": "forecast_date",     "dataType": "dateTime", "sourceColumn": "forecast_date" },
+          { "name": "predicted_price",   "dataType": "double",   "sourceColumn": "predicted_price" },
+          { "name": "lower_bound",       "dataType": "double",   "sourceColumn": "lower_bound" },
+          { "name": "upper_bound",       "dataType": "double",   "sourceColumn": "upper_bound" },
+          { "name": "confidence_width",  "dataType": "double",   "sourceColumn": "confidence_width" },
+          { "name": "run_timestamp",     "dataType": "dateTime", "sourceColumn": "run_timestamp" }
+        ],
+        "measures": [
+          {
+            "name": "Avg Forecast Price",
+            "expression": "AVERAGE(fact_forecasts[predicted_price])",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Avg Confidence Width",
+            "expression": "AVERAGE(fact_forecasts[confidence_width])",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DirectQuery",
+            "mode": "directQuery",
+            "source": { "type": "m", "expression": "let Source = Databricks.Query(\"SELECT * FROM agroguard.bi.fact_forecasts\") in Source" }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fact_prices → dim_date",
+        "fromTable": "fact_prices",    "fromColumn": "date_key",
+        "toTable":   "dim_date",       "toColumn":   "date_key"
+      },
+      {
+        "name": "fact_prices → dim_commodity",
+        "fromTable": "fact_prices",    "fromColumn": "commodity_key",
+        "toTable":   "dim_commodity",  "toColumn":   "commodity_key"
+      },
+      {
+        "name": "fact_prices → dim_market",
+        "fromTable": "fact_prices",    "fromColumn": "market_key",
+        "toTable":   "dim_market",     "toColumn":   "market_key"
+      },
+      {
+        "name": "fact_alerts → dim_date",
+        "fromTable": "fact_alerts",    "fromColumn": "date_key",
+        "toTable":   "dim_date",       "toColumn":   "date_key"
+      },
+      {
+        "name": "fact_alerts → dim_commodity",
+        "fromTable": "fact_alerts",    "fromColumn": "commodity_key",
+        "toTable":   "dim_commodity",  "toColumn":   "commodity_key"
+      },
+      {
+        "name": "fact_alerts → dim_market",
+        "fromTable": "fact_alerts",    "fromColumn": "market_key",
+        "toTable":   "dim_market",     "toColumn":   "market_key"
+      },
+      {
+        "name": "fact_forecasts → dim_date",
+        "fromTable": "fact_forecasts", "fromColumn": "date_key",
+        "toTable":   "dim_date",       "toColumn":   "date_key"
+      },
+      {
+        "name": "fact_forecasts → dim_commodity",
+        "fromTable": "fact_forecasts", "fromColumn": "commodity_key",
+        "toTable":   "dim_commodity",  "toColumn":   "commodity_key"
+      }
+    ],
+    "annotations": [
+      { "name": "Project",     "value": "AgroGuard" },
+      { "name": "Description", "value": "Food Security Command Center semantic model" },
+      { "name": "Version",     "value": "1.0" }
+    ]
+  }
+}

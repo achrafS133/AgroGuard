@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>AgroGuard — Satellite &amp; Flood SAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="satellite.css">
+</head>
+<body>
+  <header class="sat-hero">
+    <p class="sat-kicker">AgroGuard · Geospatial pillar</p>
+    <h1>Sentinel-1 flood segmentation beside Morocco food-price ops</h1>
+    <p class="sat-lead">
+      Dual design: Palantir-style command center for wholesale stress alerts; NVIDIA DLI-style vitrine for SAR chips, ETCI/DLI pipelines, and the <code>/0.7</code> flood map.
+    </p>
+    <div class="sat-cta-row">
+      <a class="sat-btn sat-btn-primary" href="index.html#flood">Open command center → /0.7 Flood</a>
+      <a class="sat-btn sat-btn-ghost" href="https://github.com/achrafS133/AgroGuard#readme">README (two pillars)</a>
+    </div>
+  </header>
+
+  <section class="sat-grid" aria-labelledby="pipelines-heading">
+    <h2 id="pipelines-heading" class="sat-section-title">Pipelines</h2>
+    <div class="sat-columns">
+      <article class="sat-card">
+        <h3>Maroc — prix &amp; stress</h3>
+        <p>Medallion lakehouse, OCR marchés, Prophet, alerts Gold. Palantir UI indices <span class="mono">/0.1–/0.6</span>.</p>
+        <a href="index.html">Command center</a>
+      </article>
+      <article class="sat-card">
+        <h3>Flood SAR — DLI / Sen1Floods11</h3>
+        <p>VV+VH chip → U-Net (ResNet34) or VH threshold → <code>flood_sample.json</code> → carte probabilité.</p>
+        <a href="index.html#flood">Vue crue</a>
+      </article>
+      <article class="sat-card">
+        <h3>ETCI citizen science</h3>
+        <p>Tuiles polarimétrie, échantillonnage stratifié, aug + TTA, CRF post-process — modules phase 2 dans le package.</p>
+        <a href="https://bit.ly/etci-code" rel="noopener">ETCI code</a>
+      </article>
+      <article class="sat-card">
+        <h3>Contexte champ (futur)</h3>
+        <p>Indices multispectraux / sat_cnn-style neighbourhood — croiser masque flood et stress prix régional.</p>
+        <span class="sat-muted">Roadmap phase 3</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="sat-grid" aria-labelledby="run-heading">
+    <h2 id="run-heading" class="sat-section-title">Regenerate the sample map</h2>
+    <pre class="sat-code"><code>pip install -e ".[satellite]"
+python -m agroguard.satellite.flood.infer
+# optional U-Net:
+python -m agroguard.satellite.flood.train --sample
+python -m agroguard.satellite.flood.infer --checkpoint agroguard/satellite/flood/checkpoints/sample.pt</code></pre>
+    <p class="sat-muted">Tokens: black <span class="swatch swatch-bg"></span> · NVIDIA green <span class="swatch swatch-green"></span> — see <code>DESIGN-NVIDIA.md</code>.</p>
+  </section>
+
+  <footer class="sat-footer">
+    <div class="sat-footer-cols">
+      <div>
+        <strong>Data</strong>
+        <ul>
+          <li>Sample chip <code>chip.npz</code></li>
+          <li>Sen1Floods11 <code>gs://sen1floods11</code></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Train</strong>
+        <ul>
+          <li><code>train --sample</code></li>
+          <li>BCE + Dice loss</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Infer</strong>
+        <ul>
+          <li><code>infer</code> → JSON</li>
+          <li>VV | VH | Combined | mask previews</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Links</strong>
+        <ul>
+          <li><a href="index.html">Ops UI</a></li>
+          <li><a href="../DESIGN.md">DESIGN.md</a></li>
+          <li><a href="../notebooks/flood_sample.ipynb">Notebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sat-copy">AgroGuard satellite vitrine — indicative demo, not operational flood forecasting.</p>
+  </footer>
+</body>
+</html>

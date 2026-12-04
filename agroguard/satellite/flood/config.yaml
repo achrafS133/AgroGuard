@@ -1,0 +1,13 @@
+# Sample flood segmentation. Not a Sen1Floods11 training run.
+size: 256
+grid: 64
+vh_threshold: 0.35
+temperature: 0.08
+cutoff: 0.5
+alert_fraction: 0.10
+sample_steps: 4
+sample_repeats: 8
+learning_rate: 0.0001
+encoder: resnet34
+# null keeps the sample loop offline. Set imagenet for a real transfer-learning run.
+encoder_weights: null
