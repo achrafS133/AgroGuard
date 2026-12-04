@@ -185,20 +185,24 @@ let pendingCharts = [];
 let floodMap = null;
 let floodState = "loading";
 
-fetch("./flood_sample.json")
-  .then((response) => {
-    if (!response.ok) throw new Error("missing");
-    return response.json();
-  })
-  .then((data) => {
-    floodMap = data;
-    floodState = "ready";
-    if (state.view === "flood") render();
-  })
-  .catch(() => {
-    floodState = "missing";
-    if (state.view === "flood") render();
-  });
+async function loadFloodMap() {
+  // Prefer a live CDSE chip when present; fall back to the committed sample.
+  for (const url of ["./flood_live.json", "./flood_sample.json"]) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) continue;
+      floodMap = await response.json();
+      floodState = "ready";
+      if (state.view === "flood") render();
+      return;
+    } catch {
+      /* try next */
+    }
+  }
+  floodState = "missing";
+  if (state.view === "flood") render();
+}
+loadFloodMap();
 
 const L = () => COPY[state.lang];
 const cname = (id) => commodityById[id][state.lang];

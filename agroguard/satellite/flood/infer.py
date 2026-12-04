@@ -15,6 +15,7 @@ from agroguard.satellite.flood.sample_chip import CHIP_PATH, load_chip
 PACKAGE = Path(__file__).resolve().parent
 CONFIG_PATH = PACKAGE / "config.yaml"
 DEFAULT_JSON = PACKAGE.parents[2] / "web" / "flood_sample.json"
+LIVE_JSON = PACKAGE.parents[2] / "web" / "flood_live.json"
 
 DEFAULTS = {
     "size": 256,
@@ -134,10 +135,22 @@ def build_map(vv, vh, cfg, checkpoint=None, mask=None):
     return payload
 
 
-def write_flood_json(output=None, checkpoint=None, config=None):
+def write_flood_json(output=None, checkpoint=None, config=None, chip=None, live=False):
     cfg = load_config(config)
-    vv, vh, mask = load_chip(CHIP_PATH)
+    chip_path = Path(chip) if chip else CHIP_PATH
+    vv, vh, mask = load_chip(chip_path)
+    # Live farmland chips are darker overall than the synthetic sample — adapt the water line.
+    if chip or live:
+        finite = vh[np.isfinite(vh)]
+        if finite.size:
+            cfg = dict(cfg)
+            cfg["vh_threshold"] = float(np.clip(np.percentile(finite, 25), 0.08, 0.45))
     payload = build_map(vv, vh, cfg, checkpoint=checkpoint, mask=mask)
+    if live or chip:
+        payload["label"] = "morocco-sebou"
+        payload["live_scene"] = True
+        payload["chip"] = str(chip_path)
+        payload["vh_threshold"] = float(cfg["vh_threshold"])
     output = Path(output or DEFAULT_JSON)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
@@ -149,8 +162,26 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=DEFAULT_JSON)
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    parser.add_argument("--chip", type=Path, default=None, help="npz chip (vv/vh/mask)")
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help="Fetch Sebou S1 chip via CDSE then write web/flood_live.json",
+    )
     args = parser.parse_args(argv)
-    payload = write_flood_json(args.output, args.checkpoint, args.config)
+    chip = args.chip
+    output = args.output
+    if args.live:
+        from agroguard.satellite.fetch_s1 import DEFAULT_NPZ, fetch_vv_vh, save_chip
+
+        vv, vh, meta = fetch_vv_vh()
+        chip = save_chip(DEFAULT_NPZ, vv, vh, meta)
+        print(f"fetched coverage={meta['coverage']:.2f} -> {chip}")
+        if output == DEFAULT_JSON:
+            output = LIVE_JSON
+    payload = write_flood_json(
+        output, args.checkpoint, args.config, chip=chip, live=bool(args.live or chip)
+    )
     print(f"{payload['method']}  flooded={payload['flooded_fraction']:.3f}  -> {args.output}")
 
 

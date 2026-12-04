@@ -63,6 +63,6 @@ Do **not** commit API keys, WhatsApp tokens, or scraped credentials.
 | OCR | `databricks/notebooks/ingestion_bronze.py`, `agroguard/ocr_utility.py` | Keep |
 | Agro Morocco | — | New notebook under `databricks/notebooks/` after access |
 | HCP / data.gov.ma | — | Periodic file drop → Autoloader |
-| Sentinel-1 | `agroguard/satellite/flood/` sample | CDSE search/download → chip pipeline |
+| Sentinel-1 | `agroguard/satellite/flood/` sample + `fetch_s1.py` | `python -m agroguard.satellite.flood.infer --live` (Sebou AOI) |
 
 Orchestration: [`../databricks/jobs/workflow_config.json`](../databricks/jobs/workflow_config.json) — add tasks only when the source is authenticated.
