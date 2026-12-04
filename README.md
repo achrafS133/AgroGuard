@@ -290,8 +290,5 @@ Failures in the Databricks job should surface via your workspace notification se
 
 ## Author
 
-**Achraf** — [github.com/achrafS133/AgroGuard](https://github.com/achrafS133/AgroGuard)
-
-AgroGuard is structured as a **senior portfolio / PFE-grade** data platform: production patterns on Azure, clear separation between lakehouse delivery and geospatial ML experiments, and CI-tested Python packaging.
-
-If this work informs your own deployment, consider starring the repository and citing the ETCI / Sen1Floods11 references when extending the SAR pillar.
+**ER-RAHOUTI ACHRAF** — Data & AI Engineer  
+[github.com/achrafS133/AgroGuard](https://github.com/achrafS133/AgroGuard)
