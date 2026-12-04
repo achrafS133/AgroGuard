@@ -1,6 +1,6 @@
 # AgroGuard — architecture & pipelines
 
-This document describes **how the project is wired**: data sources, Databricks medallion flow, orchestration, ML, consumption, and the **optional** satellite flood module. It maps 1:1 to code and [`workflow_config.json`](../workflow_config.json).
+This document describes **how the project is wired**: data sources, Databricks medallion flow, orchestration, ML, consumption, and the **optional** satellite flood module. It maps 1:1 to code and [`../databricks/jobs/workflow_config.json`](../databricks/jobs/workflow_config.json).
 
 **Draw / export the Azure platform view with:**
 
@@ -65,12 +65,12 @@ Install boundary: `pip install -e .` (pillar A wheel) vs `pip install -e ".[sate
 |-------|----------------|------------|
 | **Sources** | FAO FPMA, World Bank APIs; market dashboard **images** on ADLS Gen2 | `ingestion_global_indices.py`, ADLS `raw/` |
 | **Orchestration** | Azure Data Factory daily trigger → Databricks Job | [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) |
-| **Ingest** | Autoloader (binary stream); Azure AI **Document Intelligence** OCR | `ingestion_bronze.py`, `ocr_utility.py` |
-| **Governance** | Unity Catalog — catalog, grants, **RLS** on `region` | `setup_unity_catalog.sql` |
-| **Medallion** | **Bronze** raw OCR rows → **Silver** typed prices → **Gold** `food_security_summary`, `commodity_indices` | `transformation_silver_gold.py` |
-| **Analytics** | Z-score anomalies → `food_stress_alerts`; **Prophet** + **MLflow** → `price_forecasts` | `agroguard/anomaly_detection.py`, `ml_forecasting.py` |
-| **Consumption** | `agroguard.bi.*` star schema; Power BI; static command center | `bi_views.sql`, `powerbi/`, `web/` |
-| **Operations** | Teams / Logic Apps alerts; Delta OPTIMIZE/VACUUM | `alerting.py`, `table_maintenance.py` |
+| **Ingest** | Autoloader (binary stream); Azure AI **Document Intelligence** OCR | `databricks/notebooks/ingestion_bronze.py`, `agroguard/ocr_utility.py` |
+| **Governance** | Unity Catalog — catalog, grants, **RLS** on `region` | `databricks/sql/setup_unity_catalog.sql` |
+| **Medallion** | **Bronze** → **Silver** → **Gold** | `databricks/notebooks/transformation_silver_gold.py` |
+| **Analytics** | Z-score alerts; **Prophet** + **MLflow** | `agroguard/anomaly_detection.py`, `agroguard/ml_forecasting.py` |
+| **Consumption** | `agroguard.bi.*`; Power BI; command center | `databricks/sql/bi_views.sql`, `powerbi/`, `web/` |
+| **Operations** | Teams / Logic Apps; Delta OPTIMIZE/VACUUM | `databricks/notebooks/alerting.py`, `table_maintenance.py` |
 
 ### 2.2 Medallion data flow
 
@@ -116,7 +116,7 @@ flowchart LR
 
 ### 2.3 Orchestration pipeline (Databricks Job)
 
-ADF triggers the job defined in [`workflow_config.json`](../workflow_config.json). Task dependency graph:
+ADF triggers the job defined in [`databricks/jobs/workflow_config.json`](../databricks/jobs/workflow_config.json). Task dependency graph:
 
 <p align="center">
   <img src="architecture/agroguard-orchestration-pipeline.png" alt="Databricks job orchestration DAG" width="800" />
@@ -139,14 +139,14 @@ flowchart TD
 
 | Task key | Entry | Output |
 |----------|--------|--------|
-| `Setup_Governance` | `setup_unity_catalog.sql` | Catalog + schemas |
-| `Ingest_Global_Indices` | notebook / wheel `ingest_global_indices` | Gold indices |
-| `Ingest_And_OCR` | `ingestion_bronze.py` | Bronze |
-| `Transform_Silver_Gold` | `transformation_silver_gold.py` | Silver, Gold summary |
+| `Setup_Governance` | `databricks/sql/setup_unity_catalog.sql` | Catalog + schemas |
+| `Ingest_Global_Indices` | `databricks/notebooks/ingestion_global_indices.py` | Gold indices |
+| `Ingest_And_OCR` | `databricks/notebooks/ingestion_bronze.py` | Bronze |
+| `Transform_Silver_Gold` | `databricks/notebooks/transformation_silver_gold.py` | Silver, Gold summary |
 | `Anomaly_Detection` | wheel `detect_anomalies` | `food_stress_alerts` |
-| `Model_Training` | `ml_forecasting.py` | `price_forecasts`, MLflow |
-| `Send_Alerts` | `alerting.py` | Teams / Logic Apps |
-| `Table_Maintenance` | `table_maintenance.py` | OPTIMIZE / VACUUM |
+| `Model_Training` | `databricks/notebooks/ml_forecasting.py` | `price_forecasts`, MLflow |
+| `Send_Alerts` | `databricks/notebooks/alerting.py` | Teams / Logic Apps |
+| `Table_Maintenance` | `databricks/notebooks/table_maintenance.py` | OPTIMIZE / VACUUM |
 
 ### 2.4 Consumption & demo UI
 
@@ -224,5 +224,5 @@ For editable cloud diagrams (Eraser / draw.io), use [`eraser-agroguard-prompts.m
 |----------|---------|
 | [`README.md`](../README.md) | Product overview & quick start |
 | [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
-| [`dashboard_queries.sql`](../dashboard_queries.sql) | Six SQL dashboard queries |
+| [`../databricks/sql/dashboard_queries.sql`](../databricks/sql/dashboard_queries.sql) | Six SQL dashboard queries |
 | [`README_PowerBI.md`](README_PowerBI.md) | BI deployment |

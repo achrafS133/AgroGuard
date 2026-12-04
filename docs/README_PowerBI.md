@@ -24,7 +24,7 @@ connects to via the **Databricks SQL Connector** (DirectQuery or Import mode).
 ## Prerequisites
 
 1. **Databricks SQL Warehouse** — any running warehouse with access to the `agroguard` catalog
-2. **BI views deployed** — run `bi_views.sql` against your warehouse
+2. **BI views deployed** — run `databricks/sql/bi_views.sql` against your warehouse
 3. **Service Principal** (recommended for automated refresh):
    - Register an Azure AD app with `Dataset.ReadWrite.All` Power BI API permission
    - Store credentials in Databricks secrets scope `agroguard`:
@@ -61,11 +61,10 @@ tabular-editor AgroGuard_SemanticModel.bim --deploy "powerbi://api.powerbi.com/v
 
 ## Automated Refresh
 
-After deploying, use `powerbi_export.py` to trigger refreshes from the Databricks workflow:
+After deploying, run helpers from [`scripts/powerbi_export.py`](../scripts/powerbi_export.py):
 
-```python
-from powerbi_export import refresh_dataset
-refresh_dataset()
+```bash
+python scripts/powerbi_export.py
 ```
 
 ## Real-Time Alerts Tile
@@ -75,12 +74,7 @@ For a live-updating alert tile on your Power BI dashboard:
 1. In Power BI Service → Create a **Streaming Dataset** with columns:
    `commodity (Text)`, `market_name (Text)`, `z_score (Number)`, `min_price (Number)`, `report_date (Text)`
 2. Copy the **Push URL** → store as Databricks secret `pbi-streaming-url`
-3. Call from the workflow:
-
-```python
-from powerbi_export import push_alerts_to_streaming_dataset
-push_alerts_to_streaming_dataset()
-```
+3. Call `push_alerts_to_streaming_dataset()` from `scripts/powerbi_export.py` in the workflow.
 
 ## Suggested Report Pages
 

@@ -10,7 +10,7 @@
             "description": "Create Unity Catalog schemas, tables, RLS, and grants",
             "sql_task": {
                 "file": {
-                    "path": "/AgroGuard/setup_unity_catalog.sql"
+                    "path": "/AgroGuard/databricks/sql/setup_unity_catalog.sql"
                 }
             },
             "job_cluster_key": "agro_cluster"
@@ -22,7 +22,7 @@
                 { "task_key": "Setup_Governance" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/ingestion_global_indices"
+                "notebook_path": "/AgroGuard/databricks/notebooks/ingestion_global_indices"
             },
             "job_cluster_key": "agro_cluster"
         },
@@ -33,7 +33,7 @@
                 { "task_key": "Setup_Governance" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/ingestion_bronze"
+                "notebook_path": "/AgroGuard/databricks/notebooks/ingestion_bronze"
             },
             "job_cluster_key": "agro_cluster"
         },
@@ -45,7 +45,7 @@
                 { "task_key": "Ingest_Global_Indices" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/transformation_silver_gold"
+                "notebook_path": "/AgroGuard/databricks/notebooks/transformation_silver_gold"
             },
             "job_cluster_key": "agro_cluster"
         },
@@ -71,7 +71,7 @@
                 { "task_key": "Transform_Silver_Gold" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/ml_forecasting"
+                "notebook_path": "/AgroGuard/databricks/notebooks/ml_forecasting"
             },
             "job_cluster_key": "agro_cluster"
         },
@@ -82,7 +82,7 @@
                 { "task_key": "Anomaly_Detection" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/alerting"
+                "notebook_path": "/AgroGuard/databricks/notebooks/alerting"
             },
             "job_cluster_key": "agro_cluster"
         },
@@ -94,7 +94,7 @@
                 { "task_key": "Model_Training" }
             ],
             "notebook_task": {
-                "notebook_path": "/AgroGuard/table_maintenance"
+                "notebook_path": "/AgroGuard/databricks/notebooks/table_maintenance"
             },
             "job_cluster_key": "agro_cluster"
         }

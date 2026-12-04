@@ -12,7 +12,7 @@ import json
 # Import the class under test
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from ocr_utility import AzureDocIntelParser, OCRAnalysisError
+from agroguard.ocr_utility import AzureDocIntelParser, OCRAnalysisError
 
 
 class TestAzureDocIntelParser(unittest.TestCase):
@@ -88,7 +88,7 @@ class TestAzureDocIntelParser(unittest.TestCase):
 
     # ----- parse_market_image (mocked HTTP) -----
 
-    @patch("ocr_utility.requests")
+    @patch("agroguard.ocr_utility.requests")
     def test_parse_market_image_success(self, mock_requests):
         """Successful 202 → poll → succeeded flow."""
         # Submission
@@ -122,7 +122,7 @@ class TestAzureDocIntelParser(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["Produit"], "Onion")
 
-    @patch("ocr_utility.requests")
+    @patch("agroguard.ocr_utility.requests")
     def test_parse_market_image_submit_failure(self, mock_requests):
         """Non-202 submission should raise OCRAnalysisError."""
         resp = MagicMock()
@@ -133,7 +133,7 @@ class TestAzureDocIntelParser(unittest.TestCase):
         with self.assertRaises(OCRAnalysisError):
             self.parser.parse_market_image(b"bad")
 
-    @patch("ocr_utility.requests")
+    @patch("agroguard.ocr_utility.requests")
     def test_parse_market_image_analysis_failed(self, mock_requests):
         """Status 'failed' during polling should raise OCRAnalysisError."""
         submit_resp = MagicMock()

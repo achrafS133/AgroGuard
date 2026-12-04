@@ -143,7 +143,7 @@ def _draw_section(ax, items, max_x, section_title_fr, section_title_ar, title_co
         spine.set_visible(False)
 
 
-def generate_dashboard(output_path="dashboard_output.png"):
+def generate_dashboard(output_path="assets/dashboard_output.png"):
     """Generate the full market-price dashboard PNG."""
     fig = plt.figure(figsize=(14, 18), facecolor=BG_CREAM)
 

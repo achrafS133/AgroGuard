@@ -3,7 +3,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.types import (
     StructType, StructField, StringType, DoubleType, DateType, TimestampType, ArrayType
 )
-from ocr_utility import AzureDocIntelParser, OCRAnalysisError
+from agroguard.ocr_utility import AzureDocIntelParser, OCRAnalysisError
 
 # ---------------------------------------------------------------------------
 # Configuration – override STORAGE_ACCOUNT via spark conf or widgets

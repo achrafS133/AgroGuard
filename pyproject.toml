@@ -28,7 +28,7 @@ satellite = [
     "segmentation-models-pytorch>=0.3",
 ]
 
-# Entry-points referenced by the Databricks python_wheel_task in workflow_config.json
+# Entry-points referenced by databricks/jobs/workflow_config.json (python_wheel_task)
 [project.scripts]
 detect_anomalies      = "agroguard.anomaly_detection:detect_food_stress_alerts"
 train_forecasts       = "agroguard.ml_forecasting:train_all_commodities"

@@ -62,9 +62,9 @@ A **second pillar** (`agroguard/satellite/flood/`) demonstrates **Sentinel-1 VV/
 
 | Area | Status | Notes |
 |------|--------|--------|
-| Medallion pipelines & SQL governance | **Production-oriented** | Notebooks/scripts, `setup_unity_catalog.sql`, ADF mapping |
+| Medallion pipelines & SQL governance | **Production-oriented** | `databricks/notebooks`, `databricks/sql`, ADF mapping |
 | Python wheel & workflow entry points | **Implemented** | `detect_anomalies`, `train_forecasts`, `ingest_global_indices` |
-| Power BI layer | **Implemented** | `bi_views.sql`, `.bim`, setup guide |
+| Power BI layer | **Implemented** | `databricks/sql/bi_views.sql`, `.bim`, setup guide |
 | Web command center | **Demo** | Indicative KPIs; Gold tables remain source of truth |
 | Satellite flood sample | **Demo / research** | Synthetic chip; Sen1Floods11 documented, not bundled |
 | Cross-pillar flood × price alerts | **Roadmap** | Business logic described in architecture docs |
@@ -177,7 +177,7 @@ Export from Azure Diagrams → save as `docs/architecture/agroguard-azure-archit
 
 ### SQL dashboard pack
 
-Six warehouse queries in [`dashboard_queries.sql`](dashboard_queries.sql) — alerts KPI, trends, heatmap, global gap, forecast overview, regional summary.
+Six warehouse queries in [`databricks/sql/dashboard_queries.sql`](databricks/sql/dashboard_queries.sql) — alerts KPI, trends, heatmap, global gap, forecast overview, regional summary.
 
 ---
 
@@ -216,21 +216,18 @@ External references: [ETCI code](https://bit.ly/etci-code), Sen1Floods11, NVIDIA
 
 ```
 AgroGuard/
-├── agroguard/                    # Installable package (wheel)
-│   ├── anomaly_detection.py
-│   ├── ml_forecasting.py
-│   ├── ingestion_global_indices.py
-│   └── satellite/flood/          # SAR sample (optional [satellite] extra)
-├── web/                          # Command center + satellite vitrine
-├── notebooks/
-├── docs/                         # All documentation (architecture, design, ADF, Power BI)
-│   └── architecture/             # PNG diagrams + icons
-├── powerbi/                      # Semantic model (.bim)
-├── tests/
-├── setup_unity_catalog.sql
-├── dashboard_queries.sql
-├── bi_views.sql
-└── workflow_config.json
+├── agroguard/                 # Python package (wheel) — OCR, ML, satellite
+├── databricks/
+│   ├── notebooks/             # Job sources (ingest, transform, alerts, DLT)
+│   ├── sql/                   # Unity Catalog, BI views, dashboard queries
+│   └── jobs/workflow_config.json
+├── web/                       # Command center + satellite vitrine
+├── docs/                      # Architecture, design, ADF, Power BI guides
+├── assets/                    # Sample images / dashboard PNG
+├── scripts/                   # Local tooling (architecture PNG, Power BI helpers)
+├── notebooks/                 # flood_sample.ipynb
+├── powerbi/                   # Semantic model (.bim)
+└── tests/
 ```
 
 ---
@@ -253,9 +250,9 @@ AgroGuard/
 
 ### Steps
 
-1. **Governance** — execute [`setup_unity_catalog.sql`](setup_unity_catalog.sql) in a SQL warehouse.
+1. **Governance** — execute [`databricks/sql/setup_unity_catalog.sql`](databricks/sql/setup_unity_catalog.sql) in a SQL warehouse.
 2. **Package** — `python -m build --wheel` and upload to `dbfs:/libs/`.
-3. **Jobs** — import [`workflow_config.json`](workflow_config.json) into Databricks Workflows.
+3. **Jobs** — import [`databricks/jobs/workflow_config.json`](databricks/jobs/workflow_config.json) into Databricks Workflows.
 4. **Orchestration** — wire ADF activities per [`docs/azure_data_factory_orchestration.md`](docs/azure_data_factory_orchestration.md).
 5. **BI** — follow [`docs/README_PowerBI.md`](docs/README_PowerBI.md).
 
@@ -267,9 +264,9 @@ Never commit `.env`, keys, or PEM files; see [`.gitignore`](.gitignore).
 
 | Concern | Module |
 |---------|--------|
-| Table housekeeping | [`table_maintenance.py`](table_maintenance.py) — OPTIMIZE, VACUUM, ANALYZE |
-| Alert fan-out | [`alerting.py`](alerting.py) — Teams / Logic Apps |
-| Power BI refresh | [`powerbi_export.py`](powerbi_export.py) |
+| Table housekeeping | [`databricks/notebooks/table_maintenance.py`](databricks/notebooks/table_maintenance.py) |
+| Alert fan-out | [`databricks/notebooks/alerting.py`](databricks/notebooks/alerting.py) |
+| Power BI refresh | [`scripts/powerbi_export.py`](scripts/powerbi_export.py) |
 
 Failures in the Databricks job should surface via your workspace notification settings; ADF provides the scheduling boundary.
 

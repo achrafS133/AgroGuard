@@ -30,7 +30,8 @@ All project documentation lives in this folder.
 
 | Path | Audience |
 |------|----------|
-| [`../workflow_config.json`](../workflow_config.json) | Job owners |
-| [`../setup_unity_catalog.sql`](../setup_unity_catalog.sql) | Databricks admins |
+| [`../databricks/jobs/workflow_config.json`](../databricks/jobs/workflow_config.json) | Job owners |
+| [`../databricks/sql/setup_unity_catalog.sql`](../databricks/sql/setup_unity_catalog.sql) | Databricks admins |
+| [`../databricks/`](../databricks/) | Notebooks + SQL + jobs |
 | [`../notebooks/flood_sample.ipynb`](../notebooks/flood_sample.ipynb) | ML / remote sensing |
 | [`../powerbi/`](../powerbi/) | `.bim` semantic model file |

@@ -26,14 +26,14 @@ graph TD
 
 | ADF step | Databricks asset | Responsibility |
 |---|---|---|
-| `Setup_Governance` | `setup_unity_catalog.sql` | Create catalog, schemas, tables, row filters, and grants |
-| `Ingest_Global_Indices` | `ingestion_global_indices.py` | Load FAO and World Bank commodity indices |
-| `Ingest_And_OCR` | `ingestion_bronze.py` | AutoLoader ingestion from ADLS Gen2 and OCR extraction |
-| `Transform_Silver_Gold` | `transformation_silver_gold.py` | Clean Bronze rows and enrich Gold with global indices |
+| `Setup_Governance` | `databricks/sql/setup_unity_catalog.sql` | Create catalog, schemas, tables, row filters, and grants |
+| `Ingest_Global_Indices` | `databricks/notebooks/ingestion_global_indices.py` | Load FAO and World Bank commodity indices |
+| `Ingest_And_OCR` | `databricks/notebooks/ingestion_bronze.py` | AutoLoader ingestion from ADLS Gen2 and OCR extraction |
+| `Transform_Silver_Gold` | `databricks/notebooks/transformation_silver_gold.py` | Clean Bronze rows and enrich Gold with global indices |
 | `Anomaly_Detection` | `agroguard.anomaly_detection` | Detect food-stress anomalies and write alerts |
-| `Model_Training` | `ml_forecasting.py` | Train forecasting models and persist predictions |
-| `Send_Alerts` | `alerting.py` | Notify Teams or Logic Apps on critical alerts |
-| `Table_Maintenance` | `table_maintenance.py` | Optimize, vacuum, and analyze Delta tables |
+| `Model_Training` | `databricks/notebooks/ml_forecasting.py` | Train forecasting models and persist predictions |
+| `Send_Alerts` | `databricks/notebooks/alerting.py` | Notify Teams or Logic Apps on critical alerts |
+| `Table_Maintenance` | `databricks/notebooks/table_maintenance.py` | Optimize, vacuum, and analyze Delta tables |
 
 ## Recommended ADF Components
 
@@ -48,4 +48,4 @@ graph TD
 - Keep business logic in Databricks notebooks and Python modules.
 - Use ADF only for orchestration, dependency control, retries, and operational visibility.
 - Preserve Unity Catalog as the governance layer for access control and schema management.
-- Keep the existing `workflow_config.json` as the Databricks job definition used by the orchestrated run.
+- Keep [`databricks/jobs/workflow_config.json`](../databricks/jobs/workflow_config.json) as the Databricks job definition used by the orchestrated run.
