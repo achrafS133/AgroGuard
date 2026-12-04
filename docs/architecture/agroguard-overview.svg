@@ -1,62 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 480" role="img" aria-label="AgroGuard dual pillar overview with logos">
-  <rect width="1200" height="480" fill="#ffffff"/>
-  <text x="600" y="36" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#1e2124">AgroGuard platform overview</text>
-  <text x="600" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#767676">Two pillars · one product narrative</text>
-
-  <!-- Pillar A box -->
-  <rect x="40" y="80" width="520" height="340" rx="12" fill="#fafafa" stroke="#dddddd"/>
-  <text x="60" y="108" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#2b5945">Pillar A — Food security ops</text>
-  <g transform="translate(60,120)">
-    <image xlink:href="https://cdn.simpleicons.org/microsoftazure/0078D4" x="0" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/databricks/FF3621" x="44" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/apachespark/E25A1C" x="88" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/mlflow/0194E2" x="132" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/powerbi/F2C811" x="176" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/microsoftteams/6264A7" x="220" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/githubactions/2088FF" x="264" y="0" width="36" height="36"/>
-  </g>
-  <text x="60" y="188" font-family="Inter, sans-serif" font-size="11" fill="#1e2124">Medallion lakehouse on Azure Databricks</text>
-  <text x="60" y="210" font-family="Inter, sans-serif" font-size="10" fill="#767676">OCR market images · FAO / World Bank indices · anomalies · Prophet</text>
-  <text x="60" y="232" font-family="Inter, sans-serif" font-size="10" fill="#767676">Power BI star schema · static command center /0.1–/0.6</text>
-  <rect x="60" y="248" width="480" height="48" rx="8" fill="#ffffff" stroke="#e0e0e0"/>
-  <image xlink:href="https://cdn.simpleicons.org/microsoftazure/0078D4" x="72" y="256" width="32" height="32"/>
-  <text x="112" y="278" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">ADF daily orchestration → Databricks Jobs workflow</text>
-  <rect x="60" y="308" width="480" height="48" rx="8" fill="#ffffff" stroke="#e0e0e0"/>
-  <image xlink:href="https://cdn.simpleicons.org/html5/E34F26" x="72" y="316" width="32" height="32"/>
-  <text x="112" y="338" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">DESIGN.md — Palantir-style tactical UI</text>
-  <text x="300" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#2b5945" font-weight="600">See: agroguard-lakehouse-pipeline.svg</text>
-
-  <!-- Pillar B box -->
-  <rect x="640" y="80" width="520" height="340" rx="12" fill="#fafafa" stroke="#dddddd"/>
-  <text x="660" y="108" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#4a7c00">Pillar B — Satellite flood SAR</text>
-  <g transform="translate(660,120)">
-    <image xlink:href="https://cdn.simpleicons.org/esa/003247" x="0" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/nvidia/76B900" x="44" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/pytorch/EE4C2C" x="88" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/googlecloud/4285F4" x="132" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/python/3776AB" x="176" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/numpy/013243" x="220" y="0" width="36" height="36"/>
-    <image xlink:href="https://cdn.simpleicons.org/json/000000" x="264" y="0" width="36" height="36"/>
-  </g>
-  <text x="660" y="188" font-family="Inter, sans-serif" font-size="11" fill="#1e2124">Sentinel-1 VV/VH segmentation sample</text>
-  <text x="660" y="210" font-family="Inter, sans-serif" font-size="10" fill="#767676">ETCI / NVIDIA DLI alignment · Sen1Floods11 on roadmap</text>
-  <text x="660" y="232" font-family="Inter, sans-serif" font-size="10" fill="#767676">flood_sample.json → view /0.7 + satellite.html vitrine</text>
-  <rect x="660" y="248" width="480" height="48" rx="8" fill="#ffffff" stroke="#e0e0e0"/>
-  <image xlink:href="https://cdn.simpleicons.org/pytorch/EE4C2C" x="672" y="256" width="32" height="32"/>
-  <text x="712" y="278" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">pip install -e &quot;.[satellite]&quot; — torch isolated from core wheel</text>
-  <rect x="660" y="308" width="480" height="48" rx="8" fill="#0a0a0a" stroke="#333"/>
-  <image xlink:href="https://cdn.simpleicons.org/nvidia/76B900" x="672" y="316" width="32" height="32"/>
-  <text x="712" y="338" font-family="Inter, sans-serif" font-size="10" fill="#ffffff">DESIGN-NVIDIA.md — black + #76B900 marketing layer</text>
-  <text x="900" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4a7c00" font-weight="600">See: agroguard-satellite-pipeline.svg</text>
-
-  <!-- Center connector -->
-  <path d="M560 250 H640" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrC)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 500" role="img" aria-label="AgroGuard overview">
   <defs>
-    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="#aaaaaa"/>
-    </marker>
+    <filter id="sd" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.1"/>
+    </filter>
   </defs>
-  <text x="600" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#767676">future cross-alerts</text>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#111827">AgroGuard — platform overview</text>
 
-  <text x="600" y="456" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#aaaaaa">github.com/achrafS133/AgroGuard · white-mode architecture</text>
+  <g filter="url(#sd)">
+    <rect x="48" y="72" width="520" height="360" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="72" y="104" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#2b5945">Pillar A · Food security lakehouse</text>
+    <g transform="translate(72,118)">
+      <image href="icons/microsoftazure.svg" width="36" height="36" x="0" y="0"/>
+      <image href="icons/adf.svg" width="36" height="36" x="44" y="0"/>
+      <image href="icons/databricks.svg" width="36" height="36" x="88" y="0"/>
+      <image href="icons/apachespark.svg" width="36" height="36" x="132" y="0"/>
+      <image href="icons/mlflow.svg" width="36" height="36" x="176" y="0"/>
+      <image href="icons/powerbi.svg" width="36" height="36" x="220" y="0"/>
+      <image href="icons/microsoftteams.svg" width="36" height="36" x="264" y="0"/>
+      <image href="icons/githubactions.svg" width="36" height="36" x="308" y="0"/>
+    </g>
+    <text x="72" y="188" font-family="Inter, sans-serif" font-size="11" fill="#374151">Morocco wholesale OCR · global indices · anomalies · Prophet</text>
+    <text x="72" y="210" font-family="Inter, sans-serif" font-size="10" fill="#6b7280">Production path: Azure Data Factory → Databricks Jobs → Gold → Power BI</text>
+    <rect x="72" y="232" width="472" height="56" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <image href="icons/html5.svg" x="84" y="244" width="32" height="32"/>
+    <text x="124" y="266" font-family="Inter, sans-serif" font-size="10" fill="#111">Command center · DESIGN.md · views /0.1–/0.6</text>
+    <text x="296" y="390" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#2b5945">agroguard-lakehouse-pipeline.svg →</text>
+
+    <rect x="632" y="72" width="520" height="360" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="656" y="104" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#4d7c0f">Pillar B · Satellite flood SAR</text>
+    <g transform="translate(656,118)">
+      <image href="icons/sentinel.svg" width="36" height="36" x="0" y="0"/>
+      <image href="icons/googlecloud.svg" width="36" height="36" x="44" y="0"/>
+      <image href="icons/nvidia.svg" width="36" height="36" x="88" y="0"/>
+      <image href="icons/pytorch.svg" width="36" height="36" x="132" y="0"/>
+      <image href="icons/python.svg" width="36" height="36" x="176" y="0"/>
+      <image href="icons/etci.svg" width="36" height="36" x="220" y="0"/>
+      <image href="icons/json.svg" width="36" height="36" x="264" y="0"/>
+      <image href="icons/html5.svg" width="36" height="36" x="308" y="0"/>
+    </g>
+    <text x="656" y="188" font-family="Inter, sans-serif" font-size="11" fill="#374151">Sentinel-1 VV/VH · ETCI/DLI · infer → flood_sample.json</text>
+    <text x="656" y="210" font-family="Inter, sans-serif" font-size="10" fill="#6b7280">Isolated extra: pip install -e &quot;.[satellite]&quot; (PyTorch not on core wheel)</text>
+    <rect x="656" y="232" width="472" height="56" rx="8" fill="#111827" stroke="#374151"/>
+    <image href="icons/nvidia.svg" x="668" y="244" width="32" height="32"/>
+    <text x="708" y="266" font-family="Inter, sans-serif" font-size="10" fill="#fff">satellite.html · DESIGN-NVIDIA.md · /0.7 Flood</text>
+    <text x="880" y="390" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#4d7c0f">agroguard-satellite-pipeline.svg →</text>
+  </g>
+  <line x1="568" y1="252" x2="632" y2="252" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="600" y="244" text-anchor="middle" font-size="8" fill="#9ca3af">roadmap: flood × price stress</text>
+  <text x="600" y="478" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#9ca3af">All logos committed under docs/architecture/icons/ — reliable on GitHub (no hotlinked CDN in SVG)</text>
 </svg>

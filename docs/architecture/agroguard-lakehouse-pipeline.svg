@@ -1,120 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 360" role="img" aria-label="AgroGuard lakehouse pipeline with tool logos">
-  <rect width="1280" height="360" fill="#ffffff"/>
-  <text x="640" y="32" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#1e2124">Pillar A — Daily lakehouse pipeline</text>
-  <text x="640" y="52" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#767676">Morocco food prices · Azure · Databricks Medallion</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 380" role="img" aria-label="AgroGuard lakehouse pipeline">
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="#767676"/>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#6b7280"/>
     </marker>
-    <g id="node">
-      <rect width="88" height="76" rx="8" fill="#ffffff" stroke="#d0d0d0"/>
-    </g>
   </defs>
-  <!-- Row 1 main flow -->
-  <g font-family="Inter, Segoe UI, sans-serif" font-size="9" fill="#1e2124">
-    <!-- FAO WB -->
-    <g transform="translate(24,72)">
-      <use href="#node"/>
-      <rect x="28" y="10" width="32" height="32" rx="6" fill="#009FDA"/>
-      <text x="44" y="30" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">FAO</text>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">FAO / WB</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">REST APIs</text>
-    </g>
-    <!-- Images ADLS -->
-    <g transform="translate(128,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/microsoftazure/0078D4" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">ADLS Gen2</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">raw images</text>
-    </g>
-    <!-- ADF -->
-    <g transform="translate(232,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/microsoftazure/0078D4" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">ADF</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">orchestration</text>
-    </g>
-    <!-- Databricks autoloader -->
-    <g transform="translate(336,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/databricks/FF3621" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Databricks</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">Autoloader</text>
-    </g>
-    <!-- Doc Intel -->
-    <g transform="translate(440,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/microsoftazure/0078D4" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Doc Intel</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">OCR</text>
-    </g>
-    <!-- Bronze -->
-    <g transform="translate(544,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/apachespark/E25A1C" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Bronze</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">Delta</text>
-    </g>
-    <!-- Silver -->
-    <g transform="translate(648,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/apachespark/E25A1C" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Silver</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">Delta</text>
-    </g>
-    <!-- Gold -->
-    <g transform="translate(752,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/apachespark/E25A1C" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Gold</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">summary</text>
-    </g>
-    <!-- ML -->
-    <g transform="translate(856,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/mlflow/0194E2" x="10" y="8" width="28" height="28"/>
-      <image xlink:href="https://cdn.simpleicons.org/python/3776AB" x="50" y="8" width="28" height="28"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">ML layer</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">Prophet + MLflow</text>
-    </g>
-    <!-- Power BI -->
-    <g transform="translate(960,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/powerbi/F2C811" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Power BI</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">agroguard.bi</text>
-    </g>
-    <!-- Web -->
-    <g transform="translate(1064,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/html5/E34F26" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Web CC</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">/0.1–/0.6</text>
-    </g>
-    <!-- Teams -->
-    <g transform="translate(1168,72)">
-      <use href="#node"/>
-      <image xlink:href="https://cdn.simpleicons.org/microsoftteams/6264A7" x="28" y="8" width="32" height="32"/>
-      <text x="44" y="58" text-anchor="middle" font-weight="600">Alerts</text>
-      <text x="44" y="70" text-anchor="middle" fill="#767676" font-size="7">Teams · Logic</text>
-    </g>
+  <rect width="1280" height="380" fill="#ffffff"/>
+  <text x="640" y="34" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#111827">Pillar A — Daily lakehouse pipeline</text>
+  <text x="640" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6b7280">Azure · Databricks Medallion · committed vendor logos</text>
+
+  <g filter="url(#sh)" font-family="Inter, sans-serif">
+    <g transform="translate(16,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/fao.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">FAO/WB</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">APIs</text></g>
+    <g transform="translate(118,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/microsoftazure.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">ADLS</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Gen2</text></g>
+    <g transform="translate(220,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/adf.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">ADF</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">schedule</text></g>
+    <g transform="translate(322,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/databricks.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">DBX</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Autoload</text></g>
+    <g transform="translate(424,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/microsoftazure.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">OCR</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Doc Intel</text></g>
+    <g transform="translate(526,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/apachespark.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Bronze</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Delta</text></g>
+    <g transform="translate(628,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/apachespark.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Silver</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Delta</text></g>
+    <g transform="translate(730,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/apachespark.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Gold</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">tables</text></g>
+    <g transform="translate(832,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/mlflow.svg" x="22" y="10" width="28" height="28"/><image href="icons/python.svg" x="50" y="10" width="28" height="28"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">ML</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Prophet</text></g>
+    <g transform="translate(934,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/powerbi.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Power BI</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">semantic</text></g>
+    <g transform="translate(1036,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/html5.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Web CC</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">/0.1–6</text></g>
+    <g transform="translate(1138,80)"><rect width="92" height="84" rx="10" fill="#fff" stroke="#e5e7eb"/><image href="icons/microsoftteams.svg" x="30" y="10" width="32" height="32"/><text x="46" y="56" text-anchor="middle" font-size="9" font-weight="600">Alerts</text><text x="46" y="70" text-anchor="middle" font-size="7" fill="#6b7280">Teams</text></g>
   </g>
-  <g stroke="#9a9a9a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-    <path d="M112 110 H128"/><path d="M216 110 H232"/><path d="M320 110 H336"/><path d="M424 110 H440"/>
-    <path d="M528 110 H544"/><path d="M632 110 H648"/><path d="M736 110 H752"/><path d="M840 110 H856"/>
-    <path d="M944 110 H960"/><path d="M1048 110 H1064"/><path d="M1152 110 H1168"/>
+  <g stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <path d="M108 122 H118"/><path d="M210 122 H220"/><path d="M312 122 H322"/><path d="M414 122 H424"/>
+    <path d="M516 122 H526"/><path d="M618 122 H628"/><path d="M720 122 H730"/><path d="M822 122 H832"/>
+    <path d="M924 122 H934"/><path d="M1026 122 H1036"/><path d="M1128 122 H1138"/>
   </g>
-  <!-- Governance strip -->
-  <rect x="48" y="168" width="1184" height="64" rx="10" fill="#f7f7f7" stroke="#dddddd"/>
-  <text x="72" y="192" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2b5945">Governance &amp; delivery</text>
-  <image xlink:href="https://cdn.simpleicons.org/databricks/FF3621" x="72" y="200" width="24" height="24"/>
-  <text x="102" y="216" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">Unity Catalog · RLS</text>
-  <image xlink:href="https://cdn.simpleicons.org/githubactions/2088FF" x="280" y="200" width="24" height="24"/>
-  <text x="310" y="216" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">GitHub Actions CI</text>
-  <image xlink:href="https://cdn.simpleicons.org/python/3776AB" x="460" y="200" width="24" height="24"/>
-  <text x="490" y="216" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">agroguard wheel → DBFS</text>
-  <image xlink:href="https://cdn.simpleicons.org/worldbank/002244" x="700" y="200" width="24" height="24"/>
-  <text x="730" y="216" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">Global indices merge</text>
-  <text x="72" y="248" font-family="IBM Plex Mono, monospace" font-size="9" fill="#767676">Gold: food_security_summary · commodity_indices · food_stress_alerts · price_forecasts</text>
-  <text x="640" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#aaaaaa">White-mode · logos via Simple Icons CDN</text>
+  <rect x="40" y="188" width="1200" height="72" rx="12" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="64" y="214" font-size="11" font-weight="600" fill="#2b5945">Governance &amp; CI</text>
+  <image href="icons/databricks.svg" x="64" y="222" width="28" height="28"/>
+  <text x="98" y="242" font-size="10" fill="#374151">Unity Catalog · RLS</text>
+  <image href="icons/githubactions.svg" x="280" y="222" width="28" height="28"/>
+  <text x="314" y="242" font-size="10" fill="#374151">GitHub Actions</text>
+  <image href="icons/worldbank.svg" x="480" y="222" width="28" height="28"/>
+  <text x="514" y="242" font-size="10" fill="#374151">World Bank merge</text>
+  <text x="64" y="262" font-family="IBM Plex Mono, monospace" font-size="8" fill="#6b7280">food_security_summary · commodity_indices · food_stress_alerts · price_forecasts</text>
+  <text x="640" y="360" text-anchor="middle" font-size="9" fill="#9ca3af">Eraser-style cards · logos in docs/architecture/icons/</text>
 </svg>

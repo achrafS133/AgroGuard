@@ -109,18 +109,23 @@ Icons summarize the **intended platform**; the table states how each item is use
 
 ### Platform logos
 
+Logos are **committed in the repo** ([`docs/architecture/icons/`](docs/architecture/icons/)) so GitHub README and pipeline SVGs render reliably (GitHub blocks external URLs inside SVG).
+
 <p align="center">
-  <img src="https://cdn.simpleicons.org/microsoftazure/0078D4" height="40" alt="Azure" />
-  <img src="https://cdn.simpleicons.org/databricks/FF3621" height="40" alt="Databricks" />
-  <img src="https://cdn.simpleicons.org/apachespark/E25A1C" height="40" alt="Spark / Delta" />
-  <img src="https://cdn.simpleicons.org/mlflow/0194E2" height="40" alt="MLflow" />
-  <img src="https://cdn.simpleicons.org/powerbi/F2C811" height="40" alt="Power BI" />
-  <img src="https://cdn.simpleicons.org/python/3776AB" height="40" alt="Python" />
-  <img src="https://cdn.simpleicons.org/githubactions/2088FF" height="40" alt="GitHub Actions" />
-  <img src="https://cdn.simpleicons.org/pytorch/EE4C2C" height="40" alt="PyTorch" />
-  <img src="https://cdn.simpleicons.org/nvidia/76B900" height="40" alt="NVIDIA" />
-  <img src="https://cdn.simpleicons.org/googlecloud/4285F4" height="40" alt="Google Cloud" />
-  <img src="https://cdn.simpleicons.org/microsoftteams/6264A7" height="40" alt="Teams" />
+  <img src="docs/architecture/icons/microsoftazure.svg" width="40" height="40" alt="Azure" title="Azure" />
+  <img src="docs/architecture/icons/adf.svg" width="40" height="40" alt="Azure Data Factory" />
+  <img src="docs/architecture/icons/databricks.svg" width="40" height="40" alt="Databricks" />
+  <img src="docs/architecture/icons/apachespark.svg" width="40" height="40" alt="Delta Lake / Spark" />
+  <img src="docs/architecture/icons/mlflow.svg" width="40" height="40" alt="MLflow" />
+  <img src="docs/architecture/icons/powerbi.svg" width="40" height="40" alt="Power BI" />
+  <img src="docs/architecture/icons/python.svg" width="40" height="40" alt="Python" />
+  <img src="docs/architecture/icons/githubactions.svg" width="40" height="40" alt="GitHub Actions" />
+  <img src="docs/architecture/icons/pytorch.svg" width="40" height="40" alt="PyTorch" />
+  <img src="docs/architecture/icons/nvidia.svg" width="40" height="40" alt="NVIDIA" />
+  <img src="docs/architecture/icons/googlecloud.svg" width="40" height="40" alt="Google Cloud" />
+  <img src="docs/architecture/icons/microsoftteams.svg" width="40" height="40" alt="Microsoft Teams" />
+  <img src="docs/architecture/icons/sentinel.svg" width="40" height="40" alt="Sentinel-1" />
+  <img src="docs/architecture/icons/fao.svg" width="40" height="40" alt="FAO FPMA" />
 </p>
 
 | Technology | Role in AgroGuard | Status |
