@@ -271,6 +271,7 @@ Failures in the Databricks job should surface via your workspace notification se
 
 | Document | Description |
 |----------|-------------|
+| [**`docs/ARCHITECTURE.md`**](docs/ARCHITECTURE.md) | **Pipeline architectures** (lakehouse, orchestration, satellite) |
 | [`DESIGN.md`](DESIGN.md) | Command center visual system (ops UI) |
 | [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Satellite vitrine tokens |
 | [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md) | Eraser diagram prompts (light theme) |
