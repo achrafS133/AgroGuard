@@ -13,7 +13,12 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 
 <img src="docs/architecture/agroguard-hero.jpg" alt="AgroGuard — Food Security Lakehouse and Geospatial" width="900" />
 
+<br/>
+
+<img src="docs/screenshots/command-center-alerts.png" alt="AgroGuard command center — wholesale stress alerts" width="900" />
+
 [Quick start](#quick-start) ·
+[Product UI](#product-ui) ·
 [Architecture](docs/ARCHITECTURE.md) ·
 [Technology map](#technology-map) ·
 [Deploy on Azure](#deploy-on-azure) ·
@@ -27,6 +32,7 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 
 - [Overview](#overview)
 - [What this repository delivers](#what-this-repository-delivers)
+- [Product UI](#product-ui)
 - [Quick start](#quick-start)
 - [Technology map](#technology-map)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -71,6 +77,29 @@ A **second pillar** (`agroguard/satellite/flood/`) demonstrates **Sentinel-1 VV/
 
 ---
 
+## Product UI
+
+NVIDIA DLI-inspired command center (`web/`) — black canvas, `#76B900` accents. Screenshots below are the **demo** surface; KPIs come from a Gold-shaped snapshot in `web/data.js` until you wire live warehouse / market feeds.
+
+<p align="center">
+  <img src="docs/screenshots/command-center-alerts.png" alt="Command center — Alerts (/0.1)" width="900" />
+  <br/><em>Alerts — wholesale stress σ across Moroccan markets</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/command-center-flood.png" alt="Command center — Flood SAR (/0.7)" width="900" />
+  <br/><em>Flood — Sentinel-1 VV / VH / Combined / mask + probability map</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/satellite-vitrine.png" alt="Satellite geospatial vitrine" width="900" />
+  <br/><em>Satellite vitrine — geospatial pillar landing</em>
+</p>
+
+Local preview: `cd web && python -m http.server 8765` → [index.html](http://localhost:8765/index.html) · [satellite.html](http://localhost:8765/satellite.html)
+
+---
+
 ## Quick start
 
 ### Local UI (no Azure account)
@@ -83,7 +112,7 @@ python -m http.server 8765
 
 | Surface | URL | Design system |
 |---------|-----|----------------|
-| Command center | http://localhost:8765/index.html — press **7** or `#flood` for SAR view | [`docs/DESIGN.md`](docs/DESIGN.md) |
+| Command center | http://localhost:8765/index.html — press **7** or `#flood` for SAR view | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) |
 | Satellite vitrine | http://localhost:8765/satellite.html | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) |
 
 ### Local development & tests
@@ -279,7 +308,8 @@ All guides live under [`docs/`](docs/README.md).
 | Document | Description |
 |----------|-------------|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Command center visual system (ops UI) |
+| [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) | Full web UI visual system (ops + satellite) |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Historical Palantir analysis (archive) |
 | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) | Satellite vitrine tokens |
 | [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md) | Eraser / Azure Diagrams prompts |
 | [`docs/azure_data_factory_orchestration.md`](docs/azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |

@@ -7,8 +7,9 @@ All project documentation lives in this folder.
 | Document | Description |
 |----------|-------------|
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
-| [`DESIGN.md`](DESIGN.md) | Command center visual system (ops UI) |
-| [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Satellite vitrine tokens |
+| [`DESIGN.md`](DESIGN.md) | Historical Palantir analysis (archive) |
+| [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Full web UI tokens (ops + satellite) |
+| [`screenshots/`](screenshots/) | README product UI captures |
 | [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
 | [`README_PowerBI.md`](README_PowerBI.md) | Power BI semantic model deployment |
 | [`eraser-agroguard-prompts.md`](eraser-agroguard-prompts.md) | Eraser / Azure Diagrams prompts |

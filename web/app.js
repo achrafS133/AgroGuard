@@ -500,9 +500,9 @@ function colophon() {
 
 function alertRow(row, index) {
   const critical = row.z >= 3;
-  return `<button class="alert" type="button" data-market="${esc(row.marketId)}" data-commodity="${esc(row.commodityId)}" data-view="prices">
+  return `<button class="alert ${critical ? "alert-critical" : "alert-stress"}" type="button" data-market="${esc(row.marketId)}" data-commodity="${esc(row.commodityId)}" data-view="prices">
     <span class="c-idx">${String(index + 1).padStart(2, "0")}</span>
-    <span class="cat"><i class="dot" aria-hidden="true"></i>${esc(critical ? L().criticalWord : L().stress)}</span>
+    <span class="cat"><i class="dot${critical ? " hot-dot" : ""}" aria-hidden="true"></i>${esc(critical ? L().criticalWord : L().stress)}</span>
     <span class="c-name">${esc(cname(row.commodityId))}<small>${esc(mname(row.marketId))} · ${esc(venue(row.marketId))}</small></span>
     <span class="c-z hot">${esc(formatSigma(row.z))}</span>
     <span class="c-price num">${esc(formatNum(row.price))}</span>
@@ -589,7 +589,7 @@ function viewPrices() {
   return `<div class="sparks">${sparks}</div>
     <div class="chart-head">
       <div class="legend"><span><i class="swatch-line"></i>${esc(L().legendMin)}</span><span><i class="swatch-line dash"></i>${esc(L().legendMa)}</span></div>
-      <span class="mono" style="color:var(--graphite);font-size:10px">${esc(L().mad)}</span>
+      <span class="mono" style="color:var(--muted);font-size:10px">${esc(L().mad)}</span>
     </div>
     <div class="chart" id="chart-price"></div>
     <div class="list">
@@ -604,7 +604,7 @@ function cellFill(z) {
     return `rgba(255, 65, 54, ${0.35 + t * 0.5})`;
   }
   const t = Math.max(0, z) / 2;
-  return `rgba(255, 255, 255, ${0.035 + t * 0.16})`;
+  return `rgba(118, 185, 0, ${0.06 + t * 0.28})`;
 }
 
 function viewHeat() {
@@ -624,13 +624,13 @@ function viewHeat() {
   const selected = commodityId && model.heatmap.find((cell) => cell.commodityId === commodityId && cell.marketId === marketId);
   const detail = selected
     ? `<div class="heat-detail">
-        <span class="mono" style="color:var(--silver);font-size:11px">${esc(cname(selected.commodityId))} / ${esc(mname(selected.marketId))}</span>
+        <span class="mono" style="color:var(--muted);font-size:11px">${esc(cname(selected.commodityId))} / ${esc(mname(selected.marketId))}</span>
         <strong class="${selected.todayZ >= 2 ? "hot" : ""}">${esc(formatSigma(selected.todayZ))}</strong>
         <span class="num">${esc(formatNum(selected.price))} MAD</span>
         <button class="btn-line" type="button" data-market="${esc(selected.marketId)}" data-commodity="${esc(selected.commodityId)}" data-view="prices">${esc(L().openPrint)}</button>
       </div>`
     : `<div class="heat-detail"><span class="c-market">${esc(L().select)}</span></div>`;
-  const steps = [0.04, 0.1, 0.16, 0.22].map((alpha) => `<i class="swatch" style="background:rgba(255,255,255,${alpha})"></i>`).join("");
+  const steps = [0.08, 0.16, 0.28, 0.4].map((alpha) => `<i class="swatch" style="background:rgba(118,185,0,${alpha})"></i>`).join("");
   return `<div class="heat-wrap"><div class="heat"><span></span>${heads}${rows}</div></div>
     <div class="scale"><span>0</span>${steps}<span>2σ</span><i class="swatch" style="background:rgba(255,65,54,.72)"></i><span>${esc(L().stress)}</span></div>
     ${detail}`;
@@ -664,7 +664,7 @@ function viewGap() {
   return `<div class="tools"><div class="tool-group">${switches}</div></div>
     <div class="chart-head">
       <div class="legend"><span><i class="swatch-line"></i>${esc(L().legendLocal)}</span><span><i class="swatch-line dash"></i>${esc(L().legendFao)}</span></div>
-      <span class="mono" style="color:var(--graphite);font-size:10px">100 = ${esc(formatDate(series[0].date))}</span>
+      <span class="mono" style="color:var(--muted);font-size:10px">100 = ${esc(formatDate(series[0].date))}</span>
     </div>
     <div class="chart" id="chart-gap"></div>`;
 }
@@ -714,7 +714,7 @@ function viewForecast() {
         <span><i class="swatch-line dash"></i>${esc(L().legendPath)}</span>
         <span><i class="swatch-line band"></i>${esc(L().legendBand)}</span>
       </div>
-      <span class="mono" style="color:var(--graphite);font-size:10px">${esc(L().mad)}</span>
+      <span class="mono" style="color:var(--muted);font-size:10px">${esc(L().mad)}</span>
     </div>
     <div class="chart" id="chart-forecast"></div>`;
 }
@@ -734,7 +734,7 @@ function viewFlood() {
     const text = floodState === "missing" ? L().floodMissing : L().floodLoading;
     return `<p class="empty">${esc(text)}</p>`;
   }
-  const steps = [0.08, 0.16, 0.28, 0.42].map((alpha) => `<i class="swatch" style="background:rgba(255,255,255,${alpha})"></i>`).join("");
+  const steps = [0.1, 0.22, 0.36, 0.52].map((alpha) => `<i class="swatch" style="background:rgba(118,185,0,${alpha})"></i>`).join("");
   return `${floodPreviewStrip(floodMap)}<div class="flood-frame"><canvas id="flood-canvas" class="flood-canvas" width="${floodMap.width}" height="${floodMap.height}" role="img" aria-label="${esc(L().floodMap)}"></canvas></div>
     <div class="scale"><span>0</span>${steps}<span>${esc(formatNum(floodMap.cutoff, 1))}</span><i class="swatch" style="background:#ff4136"></i><span>${esc(L().water)}</span></div>`;
 }
@@ -957,12 +957,12 @@ function drawChart(el, spec) {
   for (let i = 0; i < 3; i += 1) {
     const value = min + ((max - min) * (2 - i)) / 2;
     const yy = y(value);
-    add("line", { x1: pad.l, x2: w - pad.r, y1: yy, y2: yy, stroke: "rgba(170,170,170,0.28)", "stroke-width": "1", "vector-effect": "non-scaling-stroke" });
+    add("line", { x1: pad.l, x2: w - pad.r, y1: yy, y2: yy, stroke: "rgba(51,51,51,0.95)", "stroke-width": "1", "vector-effect": "non-scaling-stroke" });
     const label = add("text", {
       x: pad.l - 8,
       y: yy + 3,
       "text-anchor": "end",
-      fill: "#767676",
+      fill: "#b3b3b3",
       "font-family": "IBM Plex Mono, monospace",
       "font-size": "10",
     });
@@ -978,7 +978,7 @@ function drawChart(el, spec) {
       bot.push([x(i), y(value)]);
     });
     const d = `${top.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")} ${bot.reverse().map((p) => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")} Z`;
-    add("path", { d, fill: "rgba(255,255,255,0.14)" });
+    add("path", { d, fill: "rgba(118,185,0,0.16)" });
   }
 
   spec.series.forEach((series) => {
@@ -995,7 +995,7 @@ function drawChart(el, spec) {
     const path = add("path", {
       d,
       fill: "none",
-      stroke: series.tone === "silver" ? "#aaaaaa" : "#ffffff",
+      stroke: series.tone === "silver" ? "#b3b3b3" : "#76b900",
       "stroke-width": series.tone === "silver" ? "1.25" : "1.6",
       "vector-effect": "non-scaling-stroke",
     });
@@ -1007,7 +1007,7 @@ function drawChart(el, spec) {
       x: x(i),
       y: h - 8,
       "text-anchor": order === 0 ? "start" : order === 2 ? "end" : "middle",
-      fill: "#767676",
+      fill: "#b3b3b3",
       "font-family": "IBM Plex Mono, monospace",
       "font-size": "10",
     });
@@ -1015,10 +1015,10 @@ function drawChart(el, spec) {
   });
 
   add("rect", { x: pad.l, y: pad.t, width: w - pad.l - pad.r, height: h - pad.t - pad.b, fill: "transparent" });
-  const guide = add("line", { x1: 0, x2: 0, y1: pad.t, y2: h - pad.b, stroke: "rgba(255,255,255,0.45)", "stroke-width": "1", "vector-effect": "non-scaling-stroke", visibility: "hidden" });
+  const guide = add("line", { x1: 0, x2: 0, y1: pad.t, y2: h - pad.b, stroke: "rgba(118,185,0,0.55)", "stroke-width": "1", "vector-effect": "non-scaling-stroke", visibility: "hidden" });
   const dots = spec.series.map((series) => add("circle", {
     r: "3.5",
-    fill: series.tone === "silver" ? "#aaaaaa" : "#ffffff",
+    fill: series.tone === "silver" ? "#b3b3b3" : "#76b900",
     visibility: "hidden",
   }));
 
@@ -1064,8 +1064,9 @@ function drawChart(el, spec) {
 function renderNav() {
   document.getElementById("nav").innerHTML = `
     <div class="brand">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18 V6 H10" fill="none" stroke="#2b5945" stroke-width="1.6"/><path d="M10 2 H18 V14" fill="none" stroke="#2b5945" stroke-width="1.6"/></svg>
-      <span class="word">AgroGuard</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18 V6 H10" fill="none" stroke="#76B900" stroke-width="1.6"/><path d="M10 2 H18 V14" fill="none" stroke="#76B900" stroke-width="1.6"/></svg>
+      <span class="word">Agro<em>Guard</em></span>
+      <span class="live-chip" title="Indicative demo feed"><i aria-hidden="true"></i>Live</span>
     </div>
     <div class="nav-product">${esc(L().product)}</div>
     <div class="nav-right">
