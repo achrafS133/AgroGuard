@@ -49,7 +49,7 @@ Only you can open accounts and drop secrets into Azure Key Vault / Databricks se
 | 3 | Databricks workspace, Unity Catalog, run `databricks/sql/setup_unity_catalog.sql` | Governance |
 | 4 | Confirm FAO FPMA / World Bank access from job cluster (network) | Global indices |
 | 5 | Optional: register on Agro Morocco wholesale; store credentials in Key Vault | Weekly board |
-| 6 | Optional: Copernicus Data Space account for Sentinel-1 download API | Flood pillar |
+| 6 | Optional: Copernicus Data Space account + Sentinel Hub OAuth client → local `.env` (`SH_CLIENT_ID` / `SH_CLIENT_SECRET`) | Flood pillar — verify: `python -m agroguard.satellite.sentinel_hub` |
 | 7 | Point ADF / job schedule (daily OCR + indices; weekly Agro Morocco; S1 on new scene) | Cadence |
 | 8 | Replace `web/data.js` consumers with Databricks SQL Warehouse HTTP path when Gold is populated | Real UI |
 
