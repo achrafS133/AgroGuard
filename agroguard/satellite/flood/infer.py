@@ -117,6 +117,10 @@ def build_map(vv, vh, cfg, checkpoint=None, mask=None):
     flooded = probability >= cfg["cutoff"]
     grid_size = int(cfg["grid"])
     grid = block_mean(probability, grid_size)
+    # Live chips have no labeled mask — show the predicted water map in the MASQUE panel.
+    preview_mask = mask
+    if preview_mask is None or float(np.asarray(preview_mask).mean()) < 1e-6:
+        preview_mask = flooded.astype(np.float32)
     payload = {
         "label": "sample",
         "live_scene": False,
@@ -129,9 +133,8 @@ def build_map(vv, vh, cfg, checkpoint=None, mask=None):
         "flooded_fraction": float(flooded.mean()),
         "peak_probability": float(probability.max()),
         "grid": np.round(grid, 3).tolist(),
+        "previews": build_previews(vv, vh, preview_mask, grid_size),
     }
-    if mask is not None:
-        payload["previews"] = build_previews(vv, vh, mask, grid_size)
     return payload
 
 

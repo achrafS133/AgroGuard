@@ -67,6 +67,7 @@ const COPY = {
     cells: "Cells",
     select: "Select a cell.",
     sampleChip: "Sample",
+    liveChip: "Sebou · live S1",
     floodShare: "Flooded",
     floodMethod: "Method",
     methodVh: "VH",
@@ -77,6 +78,7 @@ const COPY = {
     panelVh: "VH",
     panelCombined: "Combined",
     panelMask: "Mask",
+    panelMaskPred: "Mask (pred)",
     water: "Water",
     keys: "1–7",
     index: "Index",
@@ -144,6 +146,7 @@ const COPY = {
     cells: "Cellules",
     select: "Choisir une cellule.",
     sampleChip: "Échantillon",
+    liveChip: "Sebou · S1 live",
     floodShare: "Inondé",
     floodMethod: "Méthode",
     methodVh: "VH",
@@ -154,6 +157,7 @@ const COPY = {
     panelVh: "VH",
     panelCombined: "Combiné",
     panelMask: "Masque",
+    panelMaskPred: "Masque (préd)",
     water: "Eau",
     keys: "1–7",
     index: "Index",
@@ -364,6 +368,11 @@ function lede() {
   if (state.view === "flood") {
     if (!floodMap) return fr ? "Lecture de l'échantillon." : "Reading the sample chip.";
     const share = formatShare(floodMap.flooded_fraction);
+    if (floodMap.live_scene) {
+      return fr
+        ? `${share} du chip Sebou (Sentinel-1 CDSE) passe la ligne d'eau VH. Masque = prédiction, pas un label terrain.`
+        : `${share} of the Sebou chip (Sentinel-1 CDSE) clears the VH water line. Mask = prediction, not ground truth.`;
+    }
     return fr
       ? `${share} de l'échantillon passe la ligne d'eau. Ce n'est pas une scène marocaine en direct.`
       : `${share} of the chip is above the water line. This is not a live Moroccan scene.`;
@@ -452,7 +461,9 @@ function kpiSet() {
 
 function kicker() {
   const name = L().views[VIEWS.indexOf(state.view)];
-  const meta = state.view === "flood" ? L().sampleChip : scopeName();
+  const meta = state.view === "flood"
+    ? (floodMap?.live_scene ? L().liveChip : L().sampleChip)
+    : scopeName();
   return `<p class="kicker"><i class="dot" aria-hidden="true"></i><span>${esc(name)}</span><span class="kicker-meta">${esc(meta)}</span></p>`;
 }
 
@@ -730,7 +741,8 @@ function floodPreviewStrip(map) {
   const h = p.height;
   const cell = (id, label) =>
     `<figure class="flood-panel"><figcaption class="mono">${esc(label)}</figcaption><canvas id="${id}" class="flood-canvas flood-canvas-sm" width="${w}" height="${h}" role="img"></canvas></figure>`;
-  return `<div class="flood-strip">${cell("flood-vv", L().panelVv)}${cell("flood-vh", L().panelVh)}${cell("flood-combined", L().panelCombined)}${cell("flood-mask", L().panelMask)}</div>`;
+  const maskLabel = map.live_scene ? L().panelMaskPred : L().panelMask;
+  return `<div class="flood-strip">${cell("flood-vv", L().panelVv)}${cell("flood-vh", L().panelVh)}${cell("flood-combined", L().panelCombined)}${cell("flood-mask", maskLabel)}</div>`;
 }
 
 function viewFlood() {
