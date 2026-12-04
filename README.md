@@ -11,7 +11,7 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 [![Package](https://img.shields.io/badge/package-agroguard_0.1.0-2b5945)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<img src="food_dashboard.jpeg" alt="AgroGuard dashboard preview" width="720" />
+<img src="docs/architecture/agroguard-hero.jpg" alt="AgroGuard — Food Security Lakehouse and Geospatial" width="900" />
 
 [Quick start](#quick-start) ·
 [Architecture](docs/ARCHITECTURE.md) ·
