@@ -3,7 +3,7 @@ version: "DESIGN-NVIDIA.md"
 name: NVIDIA DLI Satellite Vitrine
 description: >-
   Visual tokens for AgroGuard's satellite / geospatial marketing layer (README,
-  GitHub, satellite.html). Ops stay on DESIGN.md (Palantir command center).
+  GitHub, satellite.html). Ops stay on docs/DESIGN.md (Palantir command center).
 colors:
   background: "#000000"
   surface: "#0d0d0d"
@@ -61,7 +61,7 @@ Use this skin only for **`web/satellite.html`**, README figures, and portfolio s
 ## Cross-links
 
 - Command center (Palantir): `web/index.html` → `/0.7` Flood.
-- Docs: root `README.md` — two-pillar architecture (lakehouse + satellite).
+- Docs: `docs/ARCHITECTURE.md` — two-pillar architecture (lakehouse + satellite).
 
 ## References (content, not assets)
 

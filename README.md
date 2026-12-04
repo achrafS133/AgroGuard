@@ -83,8 +83,8 @@ python -m http.server 8765
 
 | Surface | URL | Design system |
 |---------|-----|----------------|
-| Command center | http://localhost:8765/index.html — press **7** or `#flood` for SAR view | [`DESIGN.md`](DESIGN.md) |
-| Satellite vitrine | http://localhost:8765/satellite.html | [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) |
+| Command center | http://localhost:8765/index.html — press **7** or `#flood` for SAR view | [`docs/DESIGN.md`](docs/DESIGN.md) |
+| Satellite vitrine | http://localhost:8765/satellite.html | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) |
 
 ### Local development & tests
 
@@ -223,14 +223,14 @@ AgroGuard/
 │   └── satellite/flood/          # SAR sample (optional [satellite] extra)
 ├── web/                          # Command center + satellite vitrine
 ├── notebooks/
-├── docs/architecture/            # Versioned white-mode SVG diagrams
-├── powerbi/
+├── docs/                         # All documentation (architecture, design, ADF, Power BI)
+│   └── architecture/             # PNG diagrams + icons
+├── powerbi/                      # Semantic model (.bim)
 ├── tests/
 ├── setup_unity_catalog.sql
 ├── dashboard_queries.sql
 ├── bi_views.sql
-├── workflow_config.json
-└── azure_data_factory_orchestration.md
+└── workflow_config.json
 ```
 
 ---
@@ -256,8 +256,8 @@ AgroGuard/
 1. **Governance** — execute [`setup_unity_catalog.sql`](setup_unity_catalog.sql) in a SQL warehouse.
 2. **Package** — `python -m build --wheel` and upload to `dbfs:/libs/`.
 3. **Jobs** — import [`workflow_config.json`](workflow_config.json) into Databricks Workflows.
-4. **Orchestration** — wire ADF activities per [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md).
-5. **BI** — follow [`powerbi/README_PowerBI.md`](powerbi/README_PowerBI.md).
+4. **Orchestration** — wire ADF activities per [`docs/azure_data_factory_orchestration.md`](docs/azure_data_factory_orchestration.md).
+5. **BI** — follow [`docs/README_PowerBI.md`](docs/README_PowerBI.md).
 
 Never commit `.env`, keys, or PEM files; see [`.gitignore`](.gitignore).
 
@@ -277,14 +277,16 @@ Failures in the Databricks job should surface via your workspace notification se
 
 ## Documentation
 
+All guides live under [`docs/`](docs/README.md).
+
 | Document | Description |
 |----------|-------------|
-| [**`docs/ARCHITECTURE.md`**](docs/ARCHITECTURE.md) | **Pipeline architectures** (lakehouse, orchestration, satellite) |
-| [`DESIGN.md`](DESIGN.md) | Command center visual system (ops UI) |
-| [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Satellite vitrine tokens |
-| [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md) | Eraser diagram prompts (light theme) |
-| [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
-| [`powerbi/README_PowerBI.md`](powerbi/README_PowerBI.md) | Semantic model deployment |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Command center visual system (ops UI) |
+| [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) | Satellite vitrine tokens |
+| [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md) | Eraser / Azure Diagrams prompts |
+| [`docs/azure_data_factory_orchestration.md`](docs/azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
+| [`docs/README_PowerBI.md`](docs/README_PowerBI.md) | Power BI semantic model deployment |
 
 ---
 

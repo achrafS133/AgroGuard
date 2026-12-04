@@ -64,7 +64,7 @@ Install boundary: `pip install -e .` (pillar A wheel) vs `pip install -e ".[sate
 | Layer | Technologies | Repository |
 |-------|----------------|------------|
 | **Sources** | FAO FPMA, World Bank APIs; market dashboard **images** on ADLS Gen2 | `ingestion_global_indices.py`, ADLS `raw/` |
-| **Orchestration** | Azure Data Factory daily trigger → Databricks Job | [`azure_data_factory_orchestration.md`](../azure_data_factory_orchestration.md) |
+| **Orchestration** | Azure Data Factory daily trigger → Databricks Job | [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) |
 | **Ingest** | Autoloader (binary stream); Azure AI **Document Intelligence** OCR | `ingestion_bronze.py`, `ocr_utility.py` |
 | **Governance** | Unity Catalog — catalog, grants, **RLS** on `region` | `setup_unity_catalog.sql` |
 | **Medallion** | **Bronze** raw OCR rows → **Silver** typed prices → **Gold** `food_security_summary`, `commodity_indices` | `transformation_silver_gold.py` |
@@ -159,7 +159,7 @@ flowchart LR
   AL[food_stress_alerts] --> WEB
 ```
 
-Gold remains **source of truth**; the command center uses indicative client-side data for portfolio demos ([`DESIGN.md`](../DESIGN.md)).
+Gold remains **source of truth**; the command center uses indicative client-side data for portfolio demos ([`DESIGN.md`](DESIGN.md)).
 
 ---
 
@@ -223,6 +223,6 @@ For editable cloud diagrams (Eraser / draw.io), use [`eraser-agroguard-prompts.m
 | Document | Content |
 |----------|---------|
 | [`README.md`](../README.md) | Product overview & quick start |
-| [`azure_data_factory_orchestration.md`](../azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
+| [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
 | [`dashboard_queries.sql`](../dashboard_queries.sql) | Six SQL dashboard queries |
-| [`powerbi/README_PowerBI.md`](../powerbi/README_PowerBI.md) | BI deployment |
+| [`README_PowerBI.md`](README_PowerBI.md) | BI deployment |

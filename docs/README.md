@@ -1,44 +1,36 @@
-# AgroGuard documentation index
+# AgroGuard documentation
 
-Supplement to the root [`README.md`](../README.md).
+All project documentation lives in this folder.
 
-## Primary reference
+## Index
 
-**[`ARCHITECTURE.md`](ARCHITECTURE.md)** — project pipeline architectures (lakehouse, orchestration, satellite), aligned with `workflow_config.json`.
-
-**Azure Diagrams:** rebuild the platform view on [azurediagrams.com](https://azurediagrams.com/) using [`architecture/azure-diagrams-blueprint.md`](architecture/azure-diagrams-blueprint.md) + [official Azure icons](https://learn.microsoft.com/en-us/azure/architecture/icons/).
+| Document | Description |
+|----------|-------------|
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
+| [`DESIGN.md`](DESIGN.md) | Command center visual system (ops UI) |
+| [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Satellite vitrine tokens |
+| [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md) | ADF ↔ Databricks mapping |
+| [`README_PowerBI.md`](README_PowerBI.md) | Power BI semantic model deployment |
+| [`eraser-agroguard-prompts.md`](eraser-agroguard-prompts.md) | Eraser / Azure Diagrams prompts |
+| [`architecture/`](architecture/) | PNG diagrams, icons, blueprints |
 
 ## Architecture figures
 
 | Asset | Description |
 |-------|-------------|
-| [`architecture/agroguard-lakehouse-pipeline.png`](architecture/agroguard-lakehouse-pipeline.png) | **README pipeline** — lakehouse + logos (preferred) |
-| [`architecture/agroguard-satellite-pipeline.png`](architecture/agroguard-satellite-pipeline.png) | **README pipeline** — SAR + logos (preferred) |
-| [`../scripts/render_pipeline_diagrams.py`](../scripts/render_pipeline_diagrams.py) | Regenerate PNGs |
-| `architecture/*.svg` | Legacy vector source (optional) |
-| [`eraser-agroguard-prompts.md`](eraser-agroguard-prompts.md) | Copy-paste prompts for Eraser (light theme exports) |
+| [`architecture/agroguard-azure-architecture.png`](architecture/agroguard-azure-architecture.png) | Azure platform (official icons) |
+| [`architecture/agroguard-system-context.png`](architecture/agroguard-system-context.png) | Two pillars overview |
+| [`architecture/agroguard-lakehouse-architecture.png`](architecture/agroguard-lakehouse-architecture.png) | Medallion layers |
+| [`architecture/agroguard-orchestration-pipeline.png`](architecture/agroguard-orchestration-pipeline.png) | Databricks job DAG |
+| [`architecture/agroguard-satellite-architecture.png`](architecture/agroguard-satellite-architecture.png) | SAR flood module |
+| [`architecture/azure-diagrams-blueprint.md`](architecture/azure-diagrams-blueprint.md) | Rebuild on [Azure Diagrams](https://azurediagrams.com/) |
+| [`architecture/mcp-azure-diagrams.md`](architecture/mcp-azure-diagrams.md) | MCP notes |
 
-## Product design
+## Related code paths
 
-| Asset | Audience |
-|-------|----------|
-| [`../DESIGN.md`](../DESIGN.md) | Engineers & designers on the command center |
-| [`../DESIGN-NVIDIA.md`](../DESIGN-NVIDIA.md) | Satellite / GitHub vitrine |
-
-## Platform deployment
-
-| Asset | Audience |
-|-------|----------|
-| [`../setup_unity_catalog.sql`](../setup_unity_catalog.sql) | Databricks admins |
-| [`../azure_data_factory_orchestration.md`](../azure_data_factory_orchestration.md) | Data engineers |
+| Path | Audience |
+|------|----------|
 | [`../workflow_config.json`](../workflow_config.json) | Job owners |
-| [`../powerbi/README_PowerBI.md`](../powerbi/README_PowerBI.md) | BI developers |
-
-## Geospatial module
-
-| Asset | Audience |
-|-------|----------|
-| [`../notebooks/flood_sample.ipynb`](../notebooks/flood_sample.ipynb) | ML / remote sensing reviewers |
-| [`../agroguard/satellite/flood/`](../agroguard/satellite/flood/) | Package source |
-
-When adding new diagrams, prefer **SVG in `architecture/`** for diff-friendly review, or PNG exports committed alongside Eraser source links.
+| [`../setup_unity_catalog.sql`](../setup_unity_catalog.sql) | Databricks admins |
+| [`../notebooks/flood_sample.ipynb`](../notebooks/flood_sample.ipynb) | ML / remote sensing |
+| [`../powerbi/`](../powerbi/) | `.bim` semantic model file |
