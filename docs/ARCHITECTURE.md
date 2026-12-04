@@ -12,61 +12,27 @@ This document describes **how the project is wired**: data sources, Databricks m
 
 ---
 
-## Azure platform architecture (Architecture Center style)
+## Azure platform architecture (official Azure icons)
 
-White-mode Mermaid aligned with [Azure Diagrams](https://azurediagrams.com/) / Well-Architected diagram practices: **subscription → resource group → services**, product names next to components.
+Generated with Python [`diagrams`](https://diagrams.mingrammer.com/) + Graphviz (same icon set used by Azure Architecture Center tooling). Regenerate:
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffffff', 'primaryTextColor': '#242424', 'primaryBorderColor': '#0078D4', 'lineColor': '#605E5C', 'secondaryColor': '#F3F2F1', 'tertiaryColor': '#DEECF9'}}}%%
-flowchart TB
-  subgraph EXT["External sources"]
-    FAO["FAO FPMA API"]
-    WB["World Bank API"]
-    IMG["Market dashboard images"]
-  end
-
-  subgraph SUB["Azure subscription"]
-    subgraph RG["Resource group: rg-agroguard-prod"]
-      ADLS["Azure Data Lake Storage Gen2"]
-      ADF["Azure Data Factory"]
-      DOC["Azure AI Document Intelligence"]
-      KV["Azure Key Vault"]
-      LOGIC["Azure Logic Apps"]
-      subgraph DBX["Azure Databricks"]
-        AL["Autoloader"]
-        B["Delta Bronze"]
-        S["Delta Silver"]
-        G["Delta Gold"]
-        UC["Unity Catalog + RLS"]
-        ML["Prophet + MLflow"]
-        SQL["Databricks SQL / agroguard.bi"]
-      end
-      TEAMS["Microsoft Teams"]
-    end
-  end
-
-  subgraph CONS["Consumption"]
-    PBI["Power BI"]
-    WEB["Command center web demo"]
-  end
-
-  IMG --> ADLS
-  ADF -.->|daily orchestrate| DBX
-  ADLS --> AL --> DOC --> B --> S --> G
-  FAO --> G
-  WB --> G
-  UC -.-> S
-  UC -.-> G
-  G --> ML
-  G --> SQL --> PBI
-  G --> WEB
-  G -->|alerts| LOGIC --> TEAMS
-  KV -.-> DOC
-  KV -.-> LOGIC
+```bash
+# once: Graphviz on PATH (or use .tools/graphviz after unzip)
+pip install diagrams
+python scripts/generate_azure_architecture.py
 ```
 
-Source file for editors: [`architecture/agroguard-azure-architecture.mmd`](architecture/agroguard-azure-architecture.mmd).  
-After you export from **Azure Diagrams**, drop the PNG as `architecture/agroguard-azure-architecture.png` and replace the Mermaid block above with that image.
+<p align="center">
+  <img src="architecture/agroguard-azure-architecture.png" alt="AgroGuard Azure platform architecture with official Azure icons" width="100%" />
+</p>
+
+**Optional editors (no official azurediagrams.com MCP):**
+
+| Option | Notes |
+|--------|--------|
+| [Azure Diagrams](https://azurediagrams.com/) | Interactive UI — rebuild from [`azure-diagrams-blueprint.md`](architecture/azure-diagrams-blueprint.md) |
+| Community MCP | [dminkovski/azure-diagram-mcp](https://github.com/dminkovski/azure-diagram-mcp) — *not* affiliated with azurediagrams.com |
+| Mermaid source | [`agroguard-azure-architecture.mmd`](architecture/agroguard-azure-architecture.mmd) |
 
 <p align="center">
   <img src="architecture/agroguard-system-context.png" alt="System context" width="900" />

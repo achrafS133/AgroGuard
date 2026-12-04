@@ -40,6 +40,9 @@ agroguard/satellite/flood/checkpoints/
 # Local PDF slide exports (not part of the product)
 agent-tools-nvidia/
 
+# Local Graphviz binary used to render Azure architecture PNGs
+.tools/
+
 # Ad-hoc FAO exports (not wired into the pipeline)
 Filename_*.csv
 

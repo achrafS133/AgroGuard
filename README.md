@@ -142,11 +142,15 @@ Icons summarize the **intended platform**; the table states how each item is use
 
 **Architecture docs (start here):** [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md)
 
-**Azure-style platform diagram** (subscription / RG / services — same idea as [Azure Diagrams](https://azurediagrams.com/)):
+**Azure platform architecture** (official Azure icons — generated in-repo):
 
-- Blueprint: [`docs/architecture/azure-diagrams-blueprint.md`](docs/architecture/azure-diagrams-blueprint.md)
-- Icons: [Azure Architecture Icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
-- Mermaid source: [`docs/architecture/agroguard-azure-architecture.mmd`](docs/architecture/agroguard-azure-architecture.mmd)
+<p align="center">
+  <img src="docs/architecture/agroguard-azure-architecture.png" alt="AgroGuard Azure architecture" width="100%" />
+</p>
+
+- Regenerate: `python scripts/generate_azure_architecture.py`
+- Blueprint for [Azure Diagrams](https://azurediagrams.com/): [`docs/architecture/azure-diagrams-blueprint.md`](docs/architecture/azure-diagrams-blueprint.md)
+- Icons pack: [Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/icons/)
 
 | Figure | Content |
 |--------|---------|
