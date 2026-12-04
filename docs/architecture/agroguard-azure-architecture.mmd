@@ -1,0 +1,59 @@
+%% AgroGuard — Azure Architecture Center style (render on GitHub / mermaid.live)
+%% Theme: light. Export PNG from mermaid.live for azurediagrams-parity screenshots.
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffffff', 'primaryTextColor': '#242424', 'primaryBorderColor': '#0078D4', 'lineColor': '#605E5C', 'secondaryColor': '#F3F2F1', 'tertiaryColor': '#DEECF9', 'fontFamily': 'Segoe UI'}}}%%
+flowchart TB
+  subgraph EXT["External sources"]
+    FAO["FAO FPMA API"]
+    WB["World Bank API"]
+    IMG["Market dashboard images"]
+  end
+
+  subgraph SUB["Azure subscription"]
+    subgraph RG["Resource group: rg-agroguard-prod"]
+      ADLS["Azure Data Lake Storage Gen2<br/>agrostorage / raw"]
+      ADF["Azure Data Factory<br/>daily trigger"]
+      DOC["Azure AI Document Intelligence<br/>OCR"]
+      KV["Azure Key Vault<br/>recommended"]
+      LOGIC["Azure Logic Apps"]
+
+      subgraph DBX["Azure Databricks"]
+        AL["Autoloader"]
+        B["Delta Bronze"]
+        S["Delta Silver"]
+        G["Delta Gold<br/>food_security_summary · indices · alerts · forecasts"]
+        UC["Unity Catalog + RLS"]
+        ML["Prophet + MLflow"]
+        SQL["Databricks SQL · agroguard.bi"]
+      end
+
+      TEAMS["Microsoft Teams<br/>webhook"]
+    end
+  end
+
+  subgraph CONS["Consumption"]
+    PBI["Power BI<br/>semantic model"]
+    WEB["Command center web<br/>demo /0.1–/0.6"]
+  end
+
+  subgraph CI["Delivery"]
+    GHA["GitHub Actions CI"]
+  end
+
+  IMG --> ADLS
+  ADF -.->|orchestrates| DBX
+  ADLS --> AL
+  AL --> DOC
+  DOC --> B --> S --> G
+  FAO --> G
+  WB --> G
+  UC -.-> S
+  UC -.-> G
+  G --> ML
+  G --> SQL
+  G --> PBI
+  G --> WEB
+  G -->|food_stress_alerts| LOGIC
+  LOGIC --> TEAMS
+  KV -.-> DOC
+  KV -.-> LOGIC
+  GHA -.->|wheel → DBFS| DBX

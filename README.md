@@ -140,18 +140,22 @@ Icons summarize the **intended platform**; the table states how each item is use
 
 ## Architecture
 
-**Professional pipeline & architecture documentation** (layers, orchestration DAG, data flows, tool mapping to code):
+**Architecture docs (start here):** [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md)
 
-**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — start here.
+**Azure-style platform diagram** (subscription / RG / services — same idea as [Azure Diagrams](https://azurediagrams.com/)):
+
+- Blueprint: [`docs/architecture/azure-diagrams-blueprint.md`](docs/architecture/azure-diagrams-blueprint.md)
+- Icons: [Azure Architecture Icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
+- Mermaid source: [`docs/architecture/agroguard-azure-architecture.mmd`](docs/architecture/agroguard-azure-architecture.mmd)
 
 | Figure | Content |
 |--------|---------|
 | [System context](docs/architecture/agroguard-system-context.png) | Two pillars overview |
-| [Lakehouse architecture](docs/architecture/agroguard-lakehouse-architecture.png) | Sources → medallion → consumption + logos |
+| [Lakehouse architecture](docs/architecture/agroguard-lakehouse-architecture.png) | Sources → medallion → consumption |
 | [Orchestration pipeline](docs/architecture/agroguard-orchestration-pipeline.png) | `workflow_config.json` task DAG |
-| [Satellite architecture](docs/architecture/agroguard-satellite-architecture.png) | SAR module phases + logos |
+| [Satellite architecture](docs/architecture/agroguard-satellite-architecture.png) | SAR module phases |
 
-Regenerate figures: `pip install pillow && python scripts/render_pipeline_diagrams.py`
+Export from Azure Diagrams → save as `docs/architecture/agroguard-azure-architecture.png` when ready.
 
 ---
 

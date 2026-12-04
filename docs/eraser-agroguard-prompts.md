@@ -1,6 +1,8 @@
-# Eraser diagrams (white mode)
+# Diagram prompts (Azure Diagrams · Eraser · light mode)
 
-Use these prompts in [Eraser](https://app.eraser.io) when you have file/AI quota. Set **theme: light** and **background: on** for PNG export into this repo (`docs/architecture/`).
+**Preferred for Azure platform view:** [Azure Diagrams](https://azurediagrams.com/) — follow [`architecture/azure-diagrams-blueprint.md`](architecture/azure-diagrams-blueprint.md) and [official Azure icons](https://learn.microsoft.com/en-us/azure/architecture/icons/).
+
+Optional: [Eraser](https://app.eraser.io) when you have quota. Set **theme: light** and **background: on** for PNG export into `docs/architecture/`.
 
 ## 1 — Lakehouse pipeline
 

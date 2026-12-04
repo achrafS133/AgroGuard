@@ -6,6 +6,8 @@ Supplement to the root [`README.md`](../README.md).
 
 **[`ARCHITECTURE.md`](ARCHITECTURE.md)** — project pipeline architectures (lakehouse, orchestration, satellite), aligned with `workflow_config.json`.
 
+**Azure Diagrams:** rebuild the platform view on [azurediagrams.com](https://azurediagrams.com/) using [`architecture/azure-diagrams-blueprint.md`](architecture/azure-diagrams-blueprint.md) + [official Azure icons](https://learn.microsoft.com/en-us/azure/architecture/icons/).
+
 ## Architecture figures
 
 | Asset | Description |
