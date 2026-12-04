@@ -15,7 +15,7 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 
 <br/>
 
-<img src="docs/screenshots/command-center-alerts.png" alt="AgroGuard command center — wholesale stress alerts" width="900" />
+
 
 [Quick start](#quick-start) ·
 [Product UI](#product-ui) ·
