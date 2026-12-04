@@ -290,5 +290,12 @@ Failures in the Databricks job should surface via your workspace notification se
 
 ## Author
 
-**ER-RAHOUTI ACHRAF** — Data & AI Engineer  
-[github.com/achrafS133/AgroGuard](https://github.com/achrafS133/AgroGuard)
+**ER-RAHOUTI ACHRAF** — Data & AI Engineer
+
+<p align="center">
+  <a href="https://github.com/achrafS133/AgroGuard">
+    <img src="docs/architecture/agroguard-github-qr.png" alt="QR code — github.com/achrafS133/AgroGuard" width="180" />
+  </a>
+</p>
+
+<p align="center"><a href="https://github.com/achrafS133/AgroGuard">github.com/achrafS133/AgroGuard</a></p>
