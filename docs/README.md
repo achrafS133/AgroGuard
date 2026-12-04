@@ -6,9 +6,10 @@ Supplement to the root [`README.md`](../README.md).
 
 | Asset | Description |
 |-------|-------------|
-| [`architecture/agroguard-overview.svg`](architecture/agroguard-overview.svg) | Dual-pillar system view (white background) |
-| [`architecture/agroguard-lakehouse-pipeline.svg`](architecture/agroguard-lakehouse-pipeline.svg) | Daily medallion flow (vendor logos) |
-| [`architecture/agroguard-satellite-pipeline.svg`](architecture/agroguard-satellite-pipeline.svg) | SAR flood track (vendor logos) |
+| [`architecture/agroguard-lakehouse-pipeline.png`](architecture/agroguard-lakehouse-pipeline.png) | **README pipeline** — lakehouse + logos (preferred) |
+| [`architecture/agroguard-satellite-pipeline.png`](architecture/agroguard-satellite-pipeline.png) | **README pipeline** — SAR + logos (preferred) |
+| [`../scripts/render_pipeline_diagrams.py`](../scripts/render_pipeline_diagrams.py) | Regenerate PNGs |
+| `architecture/*.svg` | Legacy vector source (optional) |
 | [`eraser-agroguard-prompts.md`](eraser-agroguard-prompts.md) | Copy-paste prompts for Eraser (light theme exports) |
 
 ## Product design

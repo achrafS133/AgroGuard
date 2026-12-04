@@ -107,26 +107,12 @@ python -m agroguard.satellite.flood.infer
 
 Icons summarize the **intended platform**; the table states how each item is used in AgroGuard.
 
-### Platform logos
+### Stack (badges — visible on GitHub dark mode)
 
-Logos are **committed in the repo** ([`docs/architecture/icons/`](docs/architecture/icons/)) so GitHub README and pipeline SVGs render reliably (GitHub blocks external URLs inside SVG).
-
-<p align="center">
-  <img src="docs/architecture/icons/microsoftazure.svg" width="40" height="40" alt="Azure" title="Azure" />
-  <img src="docs/architecture/icons/adf.svg" width="40" height="40" alt="Azure Data Factory" />
-  <img src="docs/architecture/icons/databricks.svg" width="40" height="40" alt="Databricks" />
-  <img src="docs/architecture/icons/apachespark.svg" width="40" height="40" alt="Delta Lake / Spark" />
-  <img src="docs/architecture/icons/mlflow.svg" width="40" height="40" alt="MLflow" />
-  <img src="docs/architecture/icons/powerbi.svg" width="40" height="40" alt="Power BI" />
-  <img src="docs/architecture/icons/python.svg" width="40" height="40" alt="Python" />
-  <img src="docs/architecture/icons/githubactions.svg" width="40" height="40" alt="GitHub Actions" />
-  <img src="docs/architecture/icons/pytorch.svg" width="40" height="40" alt="PyTorch" />
-  <img src="docs/architecture/icons/nvidia.svg" width="40" height="40" alt="NVIDIA" />
-  <img src="docs/architecture/icons/googlecloud.svg" width="40" height="40" alt="Google Cloud" />
-  <img src="docs/architecture/icons/microsoftteams.svg" width="40" height="40" alt="Microsoft Teams" />
-  <img src="docs/architecture/icons/sentinel.svg" width="40" height="40" alt="Sentinel-1" />
-  <img src="docs/architecture/icons/fao.svg" width="40" height="40" alt="FAO FPMA" />
-</p>
+| Cloud & lakehouse | ML & BI | Geospatial & delivery |
+|-------------------|---------|------------------------|
+| ![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white) ![Delta](https://img.shields.io/badge/Delta_Lake-E25A1C?style=flat-square&logo=apachespark&logoColor=white) | ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white) ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![NVIDIA](https://img.shields.io/badge/NVIDIA-76B900?style=flat-square&logo=nvidia&logoColor=white) ![GCS](https://img.shields.io/badge/Sen1Floods11-4285F4?style=flat-square&logo=googlecloud&logoColor=white) |
+| ![ADF](https://img.shields.io/badge/Data_Factory-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Teams](https://img.shields.io/badge/Teams-6264A7?style=flat-square&logo=microsoftteams&logoColor=white) ![GH Actions](https://img.shields.io/badge/CI-2088FF?style=flat-square&logo=githubactions&logoColor=white) | ![Prophet](https://img.shields.io/badge/Prophet-0866FF?style=flat-square&logo=meta&logoColor=white) ![Doc Intel](https://img.shields.io/badge/Document_Intelligence-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) | ![Sentinel-1](https://img.shields.io/badge/Sentinel--1-003247?style=flat-square) ![FAO](https://img.shields.io/badge/FAO_FPMA-009FDA?style=flat-square) |
 
 | Technology | Role in AgroGuard | Status |
 |------------|-------------------|--------|
@@ -150,82 +136,30 @@ Logos are **committed in the repo** ([`docs/architecture/icons/`](docs/architect
 | **rasterio / GDAL** | GeoTIFF preprocess | [`preprocess.py`](agroguard/satellite/flood/preprocess.py) stub |
 | **pydensecrf** | CRF post-processing | [`postprocess.py`](agroguard/satellite/flood/postprocess.py) stub |
 
-Editable **white-mode** architecture exports: [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md) (Eraser).
-
 ---
 
 ## Architecture
 
-Two pillars share product story but **different install surfaces** (`pip install -e .` vs `.[satellite]`).
+**Deux piliers**, même produit : lakehouse **Maroc** (prod cible) + SAR **crue** (démo portfolio). Install séparé : `pip install -e .` vs `.[satellite]`.
+
+Pipeline **Eraser-style** (fond blanc, **logos couleur**, lisible sur GitHub clair/sombre) :
 
 <p align="center">
-  <img src="docs/architecture/agroguard-overview.svg" alt="Dual-pillar overview with tool logos" width="100%" />
+  <img src="docs/architecture/agroguard-lakehouse-pipeline.png" alt="Lakehouse pipeline with tool logos" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/architecture/agroguard-lakehouse-pipeline.svg" alt="Lakehouse pipeline with Azure, Databricks, Delta, MLflow, Power BI logos" width="100%" />
+  <img src="docs/architecture/agroguard-satellite-pipeline.png" alt="Satellite flood pipeline with tool logos" width="100%" />
 </p>
 
-<p align="center">
-  <img src="docs/architecture/agroguard-satellite-pipeline.svg" alt="Satellite flood pipeline with ESA, NVIDIA, PyTorch, GCS logos" width="100%" />
-</p>
+Regénérer les PNG après modification :
 
-### Pillar A — Food-price lakehouse
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f7f7f7', 'primaryTextColor': '#1e2124', 'primaryBorderColor': '#cccccc', 'lineColor': '#767676', 'secondaryColor': '#ffffff'}}}%%
-flowchart TB
-  subgraph src [Sources]
-    FAO[FAO FPMA]
-    WB[World Bank]
-    IMG[Market images]
-  end
-  subgraph az [Azure]
-    ADLS[(ADLS Gen2)]
-    ADF[Data Factory]
-    DBX[Databricks]
-    OCR[Document Intelligence]
-  end
-  subgraph med [Medallion]
-    B[Bronze]
-    S[Silver]
-    G[Gold]
-  end
-  subgraph intel [Intelligence]
-    AN[Anomalies]
-    FC[Forecasts]
-  end
-  subgraph cons [Consumers]
-    PBI[Power BI]
-    WEB[Command center]
-    ALR[Alerts]
-  end
-  FAO --> G
-  WB --> G
-  IMG --> ADLS
-  ADF --> DBX
-  ADLS --> DBX
-  DBX --> OCR --> B --> S --> G
-  G --> AN --> ALR
-  G --> FC
-  G --> PBI
-  G --> WEB
+```bash
+pip install pillow
+python scripts/render_pipeline_diagrams.py
 ```
 
-**Daily workflow (conceptual):** governance → global indices → OCR bronze → Silver/Gold transform → anomaly detection → alerting → Prophet training → table maintenance. See [`workflow_config.json`](workflow_config.json) and [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md).
-
-### Pillar B — Flood SAR (sample)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f7f7f7', 'primaryTextColor': '#1e2124', 'primaryBorderColor': '#cccccc', 'lineColor': '#767676'}}}%%
-flowchart LR
-  S1[VV / VH] --> P[Preprocess]
-  P --> T[Tiles / chip]
-  T --> M[Train U-Net]
-  T --> I[Infer]
-  I --> J[flood_sample.json]
-  J --> U["/0.7 UI"]
-```
+Orchestration détaillée : [`workflow_config.json`](workflow_config.json), [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md). Prompts Eraser : [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md).
 
 ---
 
