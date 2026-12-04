@@ -72,7 +72,7 @@ A **second pillar** (`agroguard/satellite/flood/`) demonstrates **Sentinel-1 VV/
 | Python wheel & workflow entry points | **Implemented** | `detect_anomalies`, `train_forecasts`, `ingest_global_indices` |
 | Power BI layer | **Implemented** | `databricks/sql/bi_views.sql`, `.bim`, setup guide |
 | Web command center | **Demo** | Indicative KPIs; Gold tables remain source of truth |
-| Satellite flood sample | **Demo / research** | Synthetic chip; Sen1Floods11 documented, not bundled |
+| Satellite flood sample | **Demo / research** | Live CDSE Sentinel-1 multi-city AOIs + synthetic sample; Sen1Floods11 documented, not bundled |
 | Cross-pillar flood × price alerts | **Roadmap** | Business logic described in architecture docs |
 
 ---
@@ -94,6 +94,42 @@ NVIDIA DLI-inspired command center (`web/`) — black canvas, `#76B900` accents.
 <p align="center">
   <img src="docs/screenshots/satellite-vitrine.png" alt="Satellite geospatial vitrine" width="900" />
   <br/><em>Satellite vitrine — geospatial pillar landing</em>
+</p>
+
+### Live Sentinel-1 AOIs (Morocco)
+
+Each city loads its own CDSE chip + VH water-line mask in `/0.7 Flood` (switch via the AOI rail). Screenshots captured from the command center with live `flood_live_*.json`.
+
+| AOI | Flooded (VH proxy) | Screenshot |
+|-----|--------------------|------------|
+| Sebou / Gharb (Kénitra) | 42.0% | [flood-aoi-sebou.png](docs/screenshots/flood-aoi-sebou.png) |
+| Casablanca | 29.7% | [flood-aoi-casa.png](docs/screenshots/flood-aoi-casa.png) |
+| Rabat–Salé | 52.3% | [flood-aoi-rabat.png](docs/screenshots/flood-aoi-rabat.png) |
+| Marrakech | 49.1% | [flood-aoi-marrakech.png](docs/screenshots/flood-aoi-marrakech.png) |
+| Fès | 61.5% | [flood-aoi-fes.png](docs/screenshots/flood-aoi-fes.png) |
+| Agadir / Souss | 49.3% | [flood-aoi-agadir.png](docs/screenshots/flood-aoi-agadir.png) |
+| Tanger | 44.9% | [flood-aoi-tanger.png](docs/screenshots/flood-aoi-tanger.png) |
+| Oujda | 60.6% | [flood-aoi-oujda.png](docs/screenshots/flood-aoi-oujda.png) |
+| Meknès | 58.5% | [flood-aoi-meknes.png](docs/screenshots/flood-aoi-meknes.png) |
+
+<p align="center">
+  <img src="docs/screenshots/flood-aoi-sebou.png" alt="Flood AOI — Sebou / Gharb" width="440" />
+  <img src="docs/screenshots/flood-aoi-casa.png" alt="Flood AOI — Casablanca" width="440" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/flood-aoi-rabat.png" alt="Flood AOI — Rabat–Salé" width="440" />
+  <img src="docs/screenshots/flood-aoi-marrakech.png" alt="Flood AOI — Marrakech" width="440" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/flood-aoi-fes.png" alt="Flood AOI — Fès" width="440" />
+  <img src="docs/screenshots/flood-aoi-agadir.png" alt="Flood AOI — Agadir / Souss" width="440" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/flood-aoi-tanger.png" alt="Flood AOI — Tanger" width="440" />
+  <img src="docs/screenshots/flood-aoi-oujda.png" alt="Flood AOI — Oujda" width="440" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/flood-aoi-meknes.png" alt="Flood AOI — Meknès" width="440" />
 </p>
 
 Local preview: `cd web && python -m http.server 8765` → [index.html](http://localhost:8765/index.html) · [satellite.html](http://localhost:8765/satellite.html)
@@ -212,19 +248,27 @@ Six warehouse queries in [`databricks/sql/dashboard_queries.sql`](databricks/sql
 
 ## Satellite flood module
 
-Package path: [`agroguard/satellite/flood/`](agroguard/satellite/flood/).
+Package path: [`agroguard/satellite/flood/`](agroguard/satellite/flood/).  
+Live Morocco AOIs (Sebou, Casa, Rabat, Marrakech, Fès, Agadir, Tanger, Oujda, Meknès): screenshots in [Product UI](#live-sentinel-1-aois-morocco); regenerate with `infer.py --live --all-cities` after CDSE OAuth in `.env`.
 
 | Stage | Reference pipeline (ETCI / DLI) | This repo |
 |-------|----------------------------------|-----------|
-| Ingest | Sentinel-1 GeoTIFF, dual-pol | [`sample_chip.py`](agroguard/satellite/flood/sample_chip.py) |
+| Ingest | Sentinel-1 GeoTIFF, dual-pol | CDSE Process API + [`sample_chip.py`](agroguard/satellite/flood/sample_chip.py) |
 | Train | Stratified tiles, aug, TTA | [`train.py --sample`](agroguard/satellite/flood/train.py) |
-| Infer | Probability + optional CRF | [`infer.py`](agroguard/satellite/flood/infer.py) |
-| UI | Polarimetry strip + map | [`web/flood_sample.json`](web/flood_sample.json), [`web/app.js`](web/app.js) |
+| Infer | Probability + optional CRF | [`infer.py`](agroguard/satellite/flood/infer.py) (`--live`, `--city`, `--all-cities`) |
+| UI | Polarimetry strip + map | `web/flood_live_*.json`, [`web/app.js`](web/app.js) |
 
-**Regenerate map (VH threshold):**
+**Regenerate map (VH threshold / sample):**
 
 ```bash
 python -m agroguard.satellite.flood.infer
+```
+
+**Live multi-city chips (CDSE):**
+
+```bash
+python -m agroguard.satellite.flood.infer --live --all-cities
+# optional: python scripts/shot_flood_aois.py   # refresh docs/screenshots/flood-aoi-*.png
 ```
 
 **U-Net sample path:**
