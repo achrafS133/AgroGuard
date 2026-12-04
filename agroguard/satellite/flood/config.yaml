@@ -2,6 +2,7 @@
 size: 256
 grid: 64
 vh_threshold: 0.35
+live_vh_threshold: 0.22
 temperature: 0.08
 cutoff: 0.5
 alert_fraction: 0.10

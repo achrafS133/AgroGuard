@@ -142,18 +142,19 @@ def write_flood_json(output=None, checkpoint=None, config=None, chip=None, live=
     cfg = load_config(config)
     chip_path = Path(chip) if chip else CHIP_PATH
     vv, vh, mask = load_chip(chip_path)
-    # Live farmland chips are darker overall than the synthetic sample — adapt the water line.
+    # Live chips: fixed normalized VH water line (adaptive percentiles made every city ~25%).
     if chip or live:
-        finite = vh[np.isfinite(vh)]
-        if finite.size:
-            cfg = dict(cfg)
-            cfg["vh_threshold"] = float(np.clip(np.percentile(finite, 25), 0.08, 0.45))
+        cfg = dict(cfg)
+        cfg["vh_threshold"] = float(cfg.get("live_vh_threshold", 0.22))
     payload = build_map(vv, vh, cfg, checkpoint=checkpoint, mask=mask)
     if live or chip:
-        payload["label"] = "morocco-sebou"
+        city_stem = chip_path.stem if chip_path else "live"
+        payload["label"] = city_stem
         payload["live_scene"] = True
         payload["chip"] = str(chip_path)
         payload["vh_threshold"] = float(cfg["vh_threshold"])
+        payload["vh_mean"] = float(np.mean(vh))
+        payload["vv_mean"] = float(np.mean(vv))
     output = Path(output or DEFAULT_JSON)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")

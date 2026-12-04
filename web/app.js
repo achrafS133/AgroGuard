@@ -541,10 +541,13 @@ function kpis() {
 
 function mast() {
   const index = VIEWS.indexOf(state.view);
+  const title = state.view === "flood"
+    ? (state.lang === "fr" ? `Crue · ${floodCityLabel()}` : `Flood · ${floodCityLabel()}`)
+    : L().headlines[index];
   return `<header class="mast">
     <div>
       ${kicker()}
-      <h1 class="display">${esc(L().headlines[index])}</h1>
+      <h1 class="display">${esc(title)}</h1>
       <p class="lede">${esc(lede())}</p>
     </div>
     ${kpis()}
@@ -827,7 +830,11 @@ function viewFlood() {
     return `${floodCityTools()}<p class="empty">${esc(L().floodMissing)}</p>`;
   }
   const steps = [0.1, 0.22, 0.36, 0.52].map((alpha) => `<i class="swatch" style="background:rgba(118,185,0,${alpha})"></i>`).join("");
-  return `${floodCityTools()}${floodPreviewStrip(floodMap)}<div class="flood-frame"><canvas id="flood-canvas" class="flood-canvas" width="${floodMap.width}" height="${floodMap.height}" role="img" aria-label="${esc(L().floodMap)}"></canvas></div>
+  const canvasId = `flood-canvas-${state.floodCity}`;
+  const metaLine = floodMap.bbox
+    ? `<p class="rail-hint" style="margin:8px 0 12px">AOI ${esc(state.floodCity)} · bbox [${floodMap.bbox.map((n) => Number(n).toFixed(2)).join(", ")}] · VH̄ ${esc(formatNum(floodMap.vh_mean ?? 0, 2))}</p>`
+    : "";
+  return `${floodCityTools()}${metaLine}${floodPreviewStrip(floodMap)}<div class="flood-frame"><canvas id="${canvasId}" class="flood-canvas" width="${floodMap.width}" height="${floodMap.height}" role="img" aria-label="${esc(floodCityLabel())}"></canvas></div>
     <div class="scale"><span>0</span>${steps}<span>${esc(formatNum(floodMap.cutoff, 1))}</span><i class="swatch" style="background:#ff4136"></i><span>${esc(L().water)}</span></div>`;
 }
 
@@ -1212,7 +1219,8 @@ function render() {
     const el = document.getElementById(chart.id);
     if (el) drawChart(el, chart.spec);
   });
-  const floodCanvas = document.getElementById("flood-canvas");
+  const floodCanvas = document.getElementById(`flood-canvas-${state.floodCity}`)
+    || document.getElementById("flood-canvas");
   if (floodCanvas && floodMap) {
     paintFlood(floodCanvas, floodMap);
     paintFloodPreviews(floodMap);
