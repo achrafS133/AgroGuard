@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "currency_default": "MAD",
+  "unit_default": "kg",
+  "alignment": {
+    "local_vs_fao": "iso_week",
+    "local_vs_hcp": "calendar_month",
+    "flood_vs_price_days": 7,
+    "alert_series": "market_ocr"
+  },
+  "sources": [
+    {
+      "id": "market_ocr",
+      "name": "Wholesale market board OCR",
+      "cadence": "on_upload_or_daily",
+      "bronze_table": "bronze.market_ocr_raw",
+      "status": "scaffolded",
+      "auth": "azure_document_intelligence + adls",
+      "url": null
+    },
+    {
+      "id": "agro_morocco",
+      "name": "Agro Morocco wholesale board",
+      "cadence": "weekly",
+      "bronze_table": "bronze.agro_morocco_quotes",
+      "status": "planned",
+      "auth": "b2b_account",
+      "url": "https://agromorocco.com/prices"
+    },
+    {
+      "id": "fao_fpma",
+      "name": "FAO FPMA / GIEWS",
+      "cadence": "daily_to_weekly",
+      "bronze_table": "bronze.fao_fpma",
+      "status": "scaffolded",
+      "auth": "public",
+      "url": "https://www.fao.org/giews/food-prices/home/en/"
+    },
+    {
+      "id": "world_bank",
+      "name": "World Bank food price estimates",
+      "cadence": "monthly",
+      "bronze_table": "bronze.world_bank_food",
+      "status": "scaffolded",
+      "auth": "public",
+      "url": "https://microdata.worldbank.org/index.php/catalog/4483"
+    },
+    {
+      "id": "hcp_ipc",
+      "name": "HCP Morocco CPI",
+      "cadence": "monthly",
+      "bronze_table": "bronze.hcp_ipc",
+      "status": "planned",
+      "auth": "open_data_download",
+      "url": "https://www.hcp.ma/Indices-des-prix-et-production_r343.html"
+    },
+    {
+      "id": "sentinel1",
+      "name": "Copernicus Sentinel-1",
+      "cadence": "revisit_6_to_12_days",
+      "bronze_table": "bronze.sentinel1_scenes",
+      "status": "demo_sample",
+      "auth": "copernicus_data_space",
+      "url": "https://dataspace.copernicus.eu/analyse/apis"
+    }
+  ]
+}

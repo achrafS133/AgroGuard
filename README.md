@@ -308,6 +308,7 @@ All guides live under [`docs/`](docs/README.md).
 | Document | Description |
 |----------|-------------|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
+| [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | Multi-source feeds, cadence rules, account checklist |
 | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) | Full web UI visual system (ops + satellite) |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Historical Palantir analysis (archive) |
 | [`docs/DESIGN-NVIDIA.md`](docs/DESIGN-NVIDIA.md) | Satellite vitrine tokens |

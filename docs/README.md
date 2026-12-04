@@ -7,6 +7,7 @@ All project documentation lives in this folder.
 | Document | Description |
 |----------|-------------|
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Pipeline architectures (lakehouse, orchestration, satellite) |
+| [`DATA_SOURCES.md`](DATA_SOURCES.md) | Multi-source registry, cadence rules, your checklist |
 | [`DESIGN.md`](DESIGN.md) | Historical Palantir analysis (archive) |
 | [`DESIGN-NVIDIA.md`](DESIGN-NVIDIA.md) | Full web UI tokens (ops + satellite) |
 | [`screenshots/`](screenshots/) | README product UI captures |

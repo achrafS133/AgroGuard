@@ -1066,7 +1066,7 @@ function renderNav() {
     <div class="brand">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18 V6 H10" fill="none" stroke="#76B900" stroke-width="1.6"/><path d="M10 2 H18 V14" fill="none" stroke="#76B900" stroke-width="1.6"/></svg>
       <span class="word">Agro<em>Guard</em></span>
-      <span class="live-chip" title="Indicative demo feed"><i aria-hidden="true"></i>Live</span>
+      <span class="live-chip" title="Indicative Gold-shaped snapshot — not a live warehouse feed"><i aria-hidden="true"></i>Demo</span>
     </div>
     <div class="nav-product">${esc(L().product)}</div>
     <div class="nav-right">
