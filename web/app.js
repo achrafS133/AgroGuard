@@ -205,28 +205,54 @@ const MARKET_TO_FLOOD_CITY = {
   meknes: "meknes",
 };
 
+const DEFAULT_FLOOD_CITIES = [
+  { id: "sebou", label: "Sebou / Gharb (Kénitra)" },
+  { id: "casa", label: "Casablanca" },
+  { id: "rabat", label: "Rabat–Salé" },
+  { id: "marrakech", label: "Marrakech" },
+  { id: "fes", label: "Fès" },
+  { id: "agadir", label: "Agadir / Souss" },
+  { id: "tanger", label: "Tanger" },
+  { id: "oujda", label: "Oujda" },
+  { id: "meknes", label: "Meknès" },
+];
+
+function floodCityList() {
+  return floodCities.length ? floodCities : DEFAULT_FLOOD_CITIES;
+}
+
 async function loadFloodCitiesIndex() {
   try {
-    const response = await fetch("./flood_cities.json");
+    const response = await fetch(`./flood_cities.json?v=${Date.now()}`);
     if (!response.ok) return;
     const data = await response.json();
-    floodCities = Array.isArray(data.cities) ? data.cities : [];
+    if (Array.isArray(data.cities) && data.cities.length) {
+      floodCities = data.cities;
+    }
   } catch {
-    floodCities = [];
+    /* keep DEFAULT_FLOOD_CITIES via floodCityList() */
   }
 }
 
 async function loadFloodMap(cityId = state.floodCity) {
+  const wanted = cityId || "sebou";
+  state.floodCity = wanted;
   floodState = "loading";
-  const candidates = [];
-  if (cityId) candidates.push(`./flood_live_${cityId}.json`);
-  candidates.push("./flood_live.json", "./flood_sample.json");
-  for (const url of candidates) {
+  floodMap = null;
+  if (state.view === "flood") render();
+
+  // Do not fall back to another city's map — that looked like "nothing changes".
+  const bust = Date.now();
+  const urls = [`./flood_live_${wanted}.json?v=${bust}`];
+  if (wanted === "sebou") urls.push(`./flood_live.json?v=${bust}`);
+
+  for (const url of urls) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { cache: "no-store" });
       if (!response.ok) continue;
-      floodMap = await response.json();
-      state.floodCity = floodMap.city_id || cityId || "sebou";
+      const data = await response.json();
+      floodMap = data;
+      state.floodCity = data.city_id || wanted;
       floodState = "ready";
       if (state.view === "flood") render();
       return;
@@ -494,7 +520,7 @@ function kpiSet() {
 }
 
 function floodCityLabel(cityId = state.floodCity) {
-  const hit = floodCities.find((city) => city.id === cityId);
+  const hit = floodCityList().find((city) => city.id === cityId);
   if (hit?.label) return hit.label;
   if (floodMap?.city_label) return floodMap.city_label;
   if (floodMap?.live_scene) return L().liveChip;
@@ -786,10 +812,7 @@ function floodPreviewStrip(map) {
 }
 
 function floodCityTools() {
-  const cities = floodCities.length
-    ? floodCities
-    : [{ id: state.floodCity, label: floodCityLabel() }];
-  const pills = cities.map((city) => {
+  const pills = floodCityList().map((city) => {
     const pct = city.flooded_fraction != null ? ` ${formatShare(city.flooded_fraction)}` : "";
     return `<button class="btn-line" type="button" data-flood-city="${esc(city.id)}" aria-pressed="${state.floodCity === city.id ? "true" : "false"}">${esc(city.label)}${esc(pct)}</button>`;
   }).join("");
@@ -1161,13 +1184,11 @@ function renderRail() {
       <button class="market-btn" type="button" data-market="${market.id}" aria-pressed="${state.market === market.id ? "true" : "false"}">
         <i class="dot" aria-hidden="true"></i><span>${esc(mname(market.id))}</span>
       </button>`)).join("");
-  const floodRail = floodCities.length
-    ? floodCities.map((city) => `
+  const floodRail = floodCityList().map((city) => `
       <button class="market-btn" type="button" data-flood-city="${esc(city.id)}" aria-pressed="${state.floodCity === city.id ? "true" : "false"}">
         <i class="dot" aria-hidden="true"></i><span>${esc(city.label)}</span>
-      </button>`).join("")
-    : "";
-  const secondary = state.view === "flood" && floodRail
+      </button>`).join("");
+  const secondary = state.view === "flood"
     ? `<div class="rail-markets"><div class="rail-label">${esc(L().floodAois)}</div>${floodRail}</div>`
     : `<div class="rail-markets"><div class="rail-label">${esc(L().markets)}</div>${markets}</div>`;
   document.getElementById("rail").innerHTML = `
@@ -1214,20 +1235,22 @@ document.body.addEventListener("click", (event) => {
   if (el.dataset.view) {
     state.view = el.dataset.view;
     changed = true;
+    if (state.view === "flood") {
+      loadFloodMap(state.floodCity);
+      return;
+    }
   }
   if (el.dataset.floodCity) {
-    state.floodCity = el.dataset.floodCity;
-    loadFloodMap(state.floodCity);
+    loadFloodMap(el.dataset.floodCity);
     return;
   }
   if (el.dataset.market) {
     state.market = el.dataset.market;
-    changed = true;
-    if (state.view === "flood" && MARKET_TO_FLOOD_CITY[state.market]) {
-      state.floodCity = MARKET_TO_FLOOD_CITY[state.market];
-      loadFloodMap(state.floodCity);
+    if (state.view === "flood") {
+      loadFloodMap(MARKET_TO_FLOOD_CITY[state.market] || "sebou");
       return;
     }
+    changed = true;
   }
   if (el.dataset.commodity) {
     state.commodity = el.dataset.commodity;
