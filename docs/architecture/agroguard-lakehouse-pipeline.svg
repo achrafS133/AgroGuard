@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="AgroGuard lakehouse pipeline">
+  <rect width="1200" height="280" fill="#ffffff"/>
+  <text x="600" y="28" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="600" fill="#1e2124">Daily lakehouse pipeline</text>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#767676"/>
+    </marker>
+  </defs>
+  <g font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">
+    <rect x="24" y="56" width="100" height="52" rx="6" fill="#f7f7f7" stroke="#ccc"/>
+    <text x="74" y="86" text-anchor="middle">FAO / WB</text>
+    <rect x="144" y="56" width="100" height="52" rx="6" fill="#f7f7f7" stroke="#ccc"/>
+    <text x="194" y="86" text-anchor="middle">Images</text>
+    <rect x="264" y="56" width="100" height="52" rx="6" fill="#e8f4fc" stroke="#0078D4"/>
+    <text x="314" y="86" text-anchor="middle">ADLS Gen2</text>
+    <rect x="384" y="56" width="100" height="52" rx="6" fill="#e8f4fc" stroke="#0078D4"/>
+    <text x="434" y="86" text-anchor="middle">ADF</text>
+    <rect x="504" y="48" width="110" height="68" rx="6" fill="#ffece8" stroke="#FF3621"/>
+    <text x="559" y="78" text-anchor="middle">Autoloader</text>
+    <text x="559" y="94" text-anchor="middle">+ OCR</text>
+    <rect x="634" y="56" width="72" height="52" rx="6" fill="#fff" stroke="#aaa"/>
+    <text x="670" y="86" text-anchor="middle">Bronze</text>
+    <rect x="726" y="56" width="72" height="52" rx="6" fill="#fff" stroke="#aaa"/>
+    <text x="762" y="86" text-anchor="middle">Silver</text>
+    <rect x="818" y="56" width="72" height="52" rx="6" fill="#fff" stroke="#aaa"/>
+    <text x="854" y="86" text-anchor="middle">Gold</text>
+    <rect x="910" y="48" width="120" height="68" rx="6" fill="#f7f7f7" stroke="#ccc"/>
+    <text x="970" y="78" text-anchor="middle">Anomaly +</text>
+    <text x="970" y="94" text-anchor="middle">Prophet</text>
+    <rect x="1050" y="56" width="126" height="52" rx="6" fill="#fff8e6" stroke="#F2C811"/>
+    <text x="1113" y="86" text-anchor="middle">Power BI / Web</text>
+  </g>
+  <g stroke="#767676" stroke-width="1.5" fill="none" marker-end="url(#arr)">
+    <path d="M124 82 H144"/><path d="M244 82 H264"/><path d="M364 82 H384"/><path d="M484 82 H504"/>
+    <path d="M614 82 H634"/><path d="M706 82 H726"/><path d="M798 82 H818"/><path d="M890 82 H910"/><path d="M1030 82 H1050"/>
+  </g>
+  <text x="600" y="150" text-anchor="middle" font-size="11" fill="#767676">Unity Catalog · MLflow · Teams / Logic Apps alerting · GitHub Actions CI</text>
+  <rect x="80" y="180" width="1040" height="72" rx="8" fill="#f7f7f7" stroke="#ddd"/>
+  <text x="100" y="208" font-size="11" font-weight="600" fill="#2b5945">Medallion stages</text>
+  <text x="100" y="232" font-size="10" fill="#1e2124">Bronze: raw OCR rows · Silver: typed prices + joins · Gold: food_security_summary, commodity_indices, food_stress_alerts, price_forecasts</text>
+</svg>

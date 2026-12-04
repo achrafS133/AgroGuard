@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 520" role="img" aria-label="AgroGuard two-pillar architecture">
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="600" y="36" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="600" fill="#1e2124">AgroGuard — dual-pillar architecture</text>
+  <text x="600" y="58" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="12" fill="#767676">Morocco food-price lakehouse · Sentinel-1 flood SAR (portfolio)</text>
+
+  <!-- Pillar A -->
+  <rect x="40" y="88" width="540" height="380" rx="8" fill="#f7f7f7" stroke="#dddddd"/>
+  <text x="60" y="118" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600" fill="#2b5945">Pillar A — Ops (production target)</text>
+  <rect x="60" y="140" width="500" height="56" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="80" y="173" font-family="Segoe UI, sans-serif" font-size="11" fill="#1e2124">ADF → Databricks Jobs · Bronze → Silver → Gold (Delta Lake) · Unity Catalog</text>
+  <rect x="60" y="210" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="80" y="238" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">ADLS Gen2 + Autoloader</text>
+  <rect x="320" y="210" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="340" y="238" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">Document Intelligence OCR</text>
+  <rect x="60" y="272" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="80" y="300" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">FAO / World Bank APIs</text>
+  <rect x="320" y="272" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="340" y="300" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">Prophet + MLflow</text>
+  <rect x="60" y="334" width="500" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="80" y="362" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">Power BI · Databricks SQL · Web command center /0.1–/0.6</text>
+  <rect x="60" y="396" width="500" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="80" y="424" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">Teams / Logic Apps alerting · GitHub Actions CI</text>
+
+  <!-- Pillar B -->
+  <rect x="620" y="88" width="540" height="380" rx="8" fill="#f7f7f7" stroke="#dddddd"/>
+  <text x="640" y="118" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600" fill="#76B900">Pillar B — Satellite (sample / roadmap)</text>
+  <rect x="640" y="140" width="500" height="56" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="660" y="173" font-family="Segoe UI, sans-serif" font-size="11" fill="#1e2124">Sentinel-1 VV+VH · Sen1Floods11 (GCS) · ETCI / NVIDIA DLI patterns</text>
+  <rect x="640" y="210" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="660" y="238" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">preprocess · augment · train</text>
+  <rect x="900" y="210" width="240" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="920" y="238" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">PyTorch U-Net · infer · CRF</text>
+  <rect x="640" y="272" width="500" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="660" y="300" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">flood_sample.json → Command center /0.7 · satellite.html vitrine</text>
+  <rect x="640" y="334" width="500" height="48" rx="6" fill="#ffffff" stroke="#cccccc"/>
+  <text x="660" y="362" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2124">Future: flood mask × regional Gold stress · Sentinel-2 context</text>
+  <text x="600" y="500" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#aaaaaa">White-mode diagram · export to Eraser: docs/eraser-agroguard-prompts.md</text>
+</svg>
