@@ -2,7 +2,11 @@
 
 Supplement to the root [`README.md`](../README.md).
 
-## Architecture
+## Primary reference
+
+**[`ARCHITECTURE.md`](ARCHITECTURE.md)** — project pipeline architectures (lakehouse, orchestration, satellite), aligned with `workflow_config.json`.
+
+## Architecture figures
 
 | Asset | Description |
 |-------|-------------|

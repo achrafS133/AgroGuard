@@ -14,7 +14,7 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 <img src="food_dashboard.jpeg" alt="AgroGuard dashboard preview" width="720" />
 
 [Quick start](#quick-start) ·
-[Architecture](#architecture) ·
+[Architecture](docs/ARCHITECTURE.md) ·
 [Technology map](#technology-map) ·
 [Deploy on Azure](#deploy-on-azure) ·
 [Documentation](#documentation)
@@ -29,7 +29,7 @@ Lakehouse ingestion, OCR, global index fusion, anomaly detection, Prophet foreca
 - [What this repository delivers](#what-this-repository-delivers)
 - [Quick start](#quick-start)
 - [Technology map](#technology-map)
-- [Architecture](#architecture)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Data & analytics surface](#data--analytics-surface)
 - [Satellite flood module](#satellite-flood-module)
 - [Repository structure](#repository-structure)
@@ -140,26 +140,18 @@ Icons summarize the **intended platform**; the table states how each item is use
 
 ## Architecture
 
-**Deux piliers**, même produit : lakehouse **Maroc** (prod cible) + SAR **crue** (démo portfolio). Install séparé : `pip install -e .` vs `.[satellite]`.
+**Professional pipeline & architecture documentation** (layers, orchestration DAG, data flows, tool mapping to code):
 
-Pipeline **Eraser-style** (fond blanc, **logos couleur**, lisible sur GitHub clair/sombre) :
+**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — start here.
 
-<p align="center">
-  <img src="docs/architecture/agroguard-lakehouse-pipeline.png" alt="Lakehouse pipeline with tool logos" width="100%" />
-</p>
+| Figure | Content |
+|--------|---------|
+| [System context](docs/architecture/agroguard-system-context.png) | Two pillars overview |
+| [Lakehouse architecture](docs/architecture/agroguard-lakehouse-architecture.png) | Sources → medallion → consumption + logos |
+| [Orchestration pipeline](docs/architecture/agroguard-orchestration-pipeline.png) | `workflow_config.json` task DAG |
+| [Satellite architecture](docs/architecture/agroguard-satellite-architecture.png) | SAR module phases + logos |
 
-<p align="center">
-  <img src="docs/architecture/agroguard-satellite-pipeline.png" alt="Satellite flood pipeline with tool logos" width="100%" />
-</p>
-
-Regénérer les PNG après modification :
-
-```bash
-pip install pillow
-python scripts/render_pipeline_diagrams.py
-```
-
-Orchestration détaillée : [`workflow_config.json`](workflow_config.json), [`azure_data_factory_orchestration.md`](azure_data_factory_orchestration.md). Prompts Eraser : [`docs/eraser-agroguard-prompts.md`](docs/eraser-agroguard-prompts.md).
+Regenerate figures: `pip install pillow && python scripts/render_pipeline_diagrams.py`
 
 ---
 
