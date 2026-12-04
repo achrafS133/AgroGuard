@@ -68,6 +68,7 @@ const COPY = {
     select: "Select a cell.",
     sampleChip: "Sample",
     liveChip: "Sebou · live S1",
+    floodAois: "S1 AOIs",
     floodShare: "Flooded",
     floodMethod: "Method",
     methodVh: "VH",
@@ -147,6 +148,7 @@ const COPY = {
     select: "Choisir une cellule.",
     sampleChip: "Échantillon",
     liveChip: "Sebou · S1 live",
+    floodAois: "AOI S1",
     floodShare: "Inondé",
     floodMethod: "Méthode",
     methodVh: "VH",
@@ -183,19 +185,48 @@ const state = {
   lang: "en",
   brief: false,
   heat: `${peakCell.commodityId}|${peakCell.marketId}`,
+  floodCity: "sebou",
 };
 
 let pendingCharts = [];
 let floodMap = null;
 let floodState = "loading";
+let floodCities = [];
 
-async function loadFloodMap() {
-  // Prefer a live CDSE chip when present; fall back to the committed sample.
-  for (const url of ["./flood_live.json", "./flood_sample.json"]) {
+const MARKET_TO_FLOOD_CITY = {
+  all: "sebou",
+  casa: "casa",
+  rabat: "rabat",
+  marrakech: "marrakech",
+  fes: "fes",
+  agadir: "agadir",
+  tanger: "tanger",
+  oujda: "oujda",
+  meknes: "meknes",
+};
+
+async function loadFloodCitiesIndex() {
+  try {
+    const response = await fetch("./flood_cities.json");
+    if (!response.ok) return;
+    const data = await response.json();
+    floodCities = Array.isArray(data.cities) ? data.cities : [];
+  } catch {
+    floodCities = [];
+  }
+}
+
+async function loadFloodMap(cityId = state.floodCity) {
+  floodState = "loading";
+  const candidates = [];
+  if (cityId) candidates.push(`./flood_live_${cityId}.json`);
+  candidates.push("./flood_live.json", "./flood_sample.json");
+  for (const url of candidates) {
     try {
       const response = await fetch(url);
       if (!response.ok) continue;
       floodMap = await response.json();
+      state.floodCity = floodMap.city_id || cityId || "sebou";
       floodState = "ready";
       if (state.view === "flood") render();
       return;
@@ -203,10 +234,12 @@ async function loadFloodMap() {
       /* try next */
     }
   }
+  floodMap = null;
   floodState = "missing";
   if (state.view === "flood") render();
 }
-loadFloodMap();
+
+loadFloodCitiesIndex().then(() => loadFloodMap(state.floodCity));
 
 const L = () => COPY[state.lang];
 const cname = (id) => commodityById[id][state.lang];
@@ -368,10 +401,11 @@ function lede() {
   if (state.view === "flood") {
     if (!floodMap) return fr ? "Lecture de l'échantillon." : "Reading the sample chip.";
     const share = formatShare(floodMap.flooded_fraction);
+    const place = floodCityLabel();
     if (floodMap.live_scene) {
       return fr
-        ? `${share} du chip Sebou (Sentinel-1 CDSE) passe la ligne d'eau VH. Masque = prédiction, pas un label terrain.`
-        : `${share} of the Sebou chip (Sentinel-1 CDSE) clears the VH water line. Mask = prediction, not ground truth.`;
+        ? `${share} du chip ${place} (Sentinel-1 CDSE) passe la ligne d'eau VH. Masque = prédiction, pas un label terrain.`
+        : `${share} of the ${place} chip (Sentinel-1 CDSE) clears the VH water line. Mask = prediction, not ground truth.`;
     }
     return fr
       ? `${share} de l'échantillon passe la ligne d'eau. Ce n'est pas une scène marocaine en direct.`
@@ -459,11 +493,17 @@ function kpiSet() {
   ];
 }
 
+function floodCityLabel(cityId = state.floodCity) {
+  const hit = floodCities.find((city) => city.id === cityId);
+  if (hit?.label) return hit.label;
+  if (floodMap?.city_label) return floodMap.city_label;
+  if (floodMap?.live_scene) return L().liveChip;
+  return L().sampleChip;
+}
+
 function kicker() {
   const name = L().views[VIEWS.indexOf(state.view)];
-  const meta = state.view === "flood"
-    ? (floodMap?.live_scene ? L().liveChip : L().sampleChip)
-    : scopeName();
+  const meta = state.view === "flood" ? floodCityLabel() : scopeName();
   return `<p class="kicker"><i class="dot" aria-hidden="true"></i><span>${esc(name)}</span><span class="kicker-meta">${esc(meta)}</span></p>`;
 }
 
@@ -745,13 +785,26 @@ function floodPreviewStrip(map) {
   return `<div class="flood-strip">${cell("flood-vv", L().panelVv)}${cell("flood-vh", L().panelVh)}${cell("flood-combined", L().panelCombined)}${cell("flood-mask", maskLabel)}</div>`;
 }
 
+function floodCityTools() {
+  const cities = floodCities.length
+    ? floodCities
+    : [{ id: state.floodCity, label: floodCityLabel() }];
+  const pills = cities.map((city) => {
+    const pct = city.flooded_fraction != null ? ` ${formatShare(city.flooded_fraction)}` : "";
+    return `<button class="btn-line" type="button" data-flood-city="${esc(city.id)}" aria-pressed="${state.floodCity === city.id ? "true" : "false"}">${esc(city.label)}${esc(pct)}</button>`;
+  }).join("");
+  return `<div class="tools"><div class="tool-group" aria-label="${esc(L().floodAois)}">${pills}</div></div>`;
+}
+
 function viewFlood() {
+  if (floodState === "loading") {
+    return `${floodCityTools()}<p class="empty">${esc(L().floodLoading)}</p>`;
+  }
   if (floodState !== "ready" || !floodMap) {
-    const text = floodState === "missing" ? L().floodMissing : L().floodLoading;
-    return `<p class="empty">${esc(text)}</p>`;
+    return `${floodCityTools()}<p class="empty">${esc(L().floodMissing)}</p>`;
   }
   const steps = [0.1, 0.22, 0.36, 0.52].map((alpha) => `<i class="swatch" style="background:rgba(118,185,0,${alpha})"></i>`).join("");
-  return `${floodPreviewStrip(floodMap)}<div class="flood-frame"><canvas id="flood-canvas" class="flood-canvas" width="${floodMap.width}" height="${floodMap.height}" role="img" aria-label="${esc(L().floodMap)}"></canvas></div>
+  return `${floodCityTools()}${floodPreviewStrip(floodMap)}<div class="flood-frame"><canvas id="flood-canvas" class="flood-canvas" width="${floodMap.width}" height="${floodMap.height}" role="img" aria-label="${esc(L().floodMap)}"></canvas></div>
     <div class="scale"><span>0</span>${steps}<span>${esc(formatNum(floodMap.cutoff, 1))}</span><i class="swatch" style="background:#ff4136"></i><span>${esc(L().water)}</span></div>`;
 }
 
@@ -1108,14 +1161,20 @@ function renderRail() {
       <button class="market-btn" type="button" data-market="${market.id}" aria-pressed="${state.market === market.id ? "true" : "false"}">
         <i class="dot" aria-hidden="true"></i><span>${esc(mname(market.id))}</span>
       </button>`)).join("");
+  const floodRail = floodCities.length
+    ? floodCities.map((city) => `
+      <button class="market-btn" type="button" data-flood-city="${esc(city.id)}" aria-pressed="${state.floodCity === city.id ? "true" : "false"}">
+        <i class="dot" aria-hidden="true"></i><span>${esc(city.label)}</span>
+      </button>`).join("")
+    : "";
+  const secondary = state.view === "flood" && floodRail
+    ? `<div class="rail-markets"><div class="rail-label">${esc(L().floodAois)}</div>${floodRail}</div>`
+    : `<div class="rail-markets"><div class="rail-label">${esc(L().markets)}</div>${markets}</div>`;
   document.getElementById("rail").innerHTML = `
     <div class="rail-label">${esc(L().index)}</div>
     ${views}
     <p class="rail-hint">${esc(L().keys)}</p>
-    <div class="rail-markets">
-      <div class="rail-label">${esc(L().markets)}</div>
-      ${markets}
-    </div>
+    ${secondary}
     <div class="rail-spacer"></div>
     <div class="progress" role="status"><span>${esc(L().snapshot)}</span><span class="progress-track"><span class="progress-fill"></span></span><span>${esc(L().current)}</span></div>`;
 }
@@ -1156,9 +1215,19 @@ document.body.addEventListener("click", (event) => {
     state.view = el.dataset.view;
     changed = true;
   }
+  if (el.dataset.floodCity) {
+    state.floodCity = el.dataset.floodCity;
+    loadFloodMap(state.floodCity);
+    return;
+  }
   if (el.dataset.market) {
     state.market = el.dataset.market;
     changed = true;
+    if (state.view === "flood" && MARKET_TO_FLOOD_CITY[state.market]) {
+      state.floodCity = MARKET_TO_FLOOD_CITY[state.market];
+      loadFloodMap(state.floodCity);
+      return;
+    }
   }
   if (el.dataset.commodity) {
     state.commodity = el.dataset.commodity;
