@@ -7,7 +7,8 @@ Supplement to the root [`README.md`](../README.md).
 | Asset | Description |
 |-------|-------------|
 | [`architecture/agroguard-overview.svg`](architecture/agroguard-overview.svg) | Dual-pillar system view (white background) |
-| [`architecture/agroguard-lakehouse-pipeline.svg`](architecture/agroguard-lakehouse-pipeline.svg) | Daily medallion flow |
+| [`architecture/agroguard-lakehouse-pipeline.svg`](architecture/agroguard-lakehouse-pipeline.svg) | Daily medallion flow (vendor logos) |
+| [`architecture/agroguard-satellite-pipeline.svg`](architecture/agroguard-satellite-pipeline.svg) | SAR flood track (vendor logos) |
 | [`eraser-agroguard-prompts.md`](eraser-agroguard-prompts.md) | Copy-paste prompts for Eraser (light theme exports) |
 
 ## Product design

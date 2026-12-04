@@ -154,11 +154,15 @@ Editable **white-mode** architecture exports: [`docs/eraser-agroguard-prompts.md
 Two pillars share product story but **different install surfaces** (`pip install -e .` vs `.[satellite]`).
 
 <p align="center">
-  <img src="docs/architecture/agroguard-overview.svg" alt="Dual-pillar overview" width="100%" />
+  <img src="docs/architecture/agroguard-overview.svg" alt="Dual-pillar overview with tool logos" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/architecture/agroguard-lakehouse-pipeline.svg" alt="Daily lakehouse pipeline" width="100%" />
+  <img src="docs/architecture/agroguard-lakehouse-pipeline.svg" alt="Lakehouse pipeline with Azure, Databricks, Delta, MLflow, Power BI logos" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/architecture/agroguard-satellite-pipeline.svg" alt="Satellite flood pipeline with ESA, NVIDIA, PyTorch, GCS logos" width="100%" />
 </p>
 
 ### Pillar A — Food-price lakehouse

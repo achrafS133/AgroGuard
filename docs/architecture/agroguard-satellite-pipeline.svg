@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 340" role="img" aria-label="AgroGuard satellite flood pipeline with tool logos">
+  <rect width="1280" height="340" fill="#ffffff"/>
+  <text x="640" y="32" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#1e2124">Pillar B — Sentinel-1 flood pipeline</text>
+  <text x="640" y="52" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#767676">DLI / ETCI patterns · demo chip + optional U-Net</text>
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#767676"/>
+    </marker>
+    <g id="snode">
+      <rect width="100" height="80" rx="8" fill="#ffffff" stroke="#d0d0d0"/>
+    </g>
+  </defs>
+  <g font-family="Inter, Segoe UI, sans-serif" font-size="9" fill="#1e2124">
+    <g transform="translate(40,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/esa/003247" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">Sentinel-1</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">VV · VH SAR</text>
+    </g>
+    <g transform="translate(160,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/googlecloud/4285F4" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">Sen1Floods11</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">GCS (prod)</text>
+    </g>
+    <g transform="translate(280,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/python/3776AB" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">preprocess</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">GeoTIFF → npz</text>
+    </g>
+    <g transform="translate(400,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/numpy/013243" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">chip.npz</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">sample demo</text>
+    </g>
+    <g transform="translate(520,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/pytorch/EE4C2C" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">train</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">U-Net ResNet34</text>
+    </g>
+    <g transform="translate(640,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/nvidia/76B900" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">NVIDIA DLI</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">BCE + Dice</text>
+    </g>
+    <g transform="translate(760,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/pytorch/EE4C2C" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">infer</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">VH or U-Net</text>
+    </g>
+    <g transform="translate(880,80)">
+      <use href="#snode"/>
+      <rect x="34" y="10" width="32" height="32" rx="6" fill="#0B3D91"/>
+      <text x="50" y="30" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">ETCI</text>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">CRF</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">optional</text>
+    </g>
+    <g transform="translate(1000,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/json/000000" x="34" y="10" width="32" height="32"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">JSON</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">flood_sample</text>
+    </g>
+    <g transform="translate(1120,80)">
+      <use href="#snode"/>
+      <image xlink:href="https://cdn.simpleicons.org/html5/E34F26" x="22" y="10" width="28" height="28"/>
+      <image xlink:href="https://cdn.simpleicons.org/nvidia/76B900" x="52" y="10" width="28" height="28"/>
+      <text x="50" y="58" text-anchor="middle" font-weight="600">UI</text>
+      <text x="50" y="72" text-anchor="middle" fill="#767676" font-size="7">/0.7 · satellite</text>
+    </g>
+  </g>
+  <g stroke="#9a9a9a" stroke-width="1.5" fill="none" marker-end="url(#arr2)">
+    <path d="M140 120 H160"/><path d="M260 120 H280"/><path d="M380 120 H400"/><path d="M500 120 H520"/>
+    <path d="M620 120 H640"/><path d="M740 120 H760"/><path d="M860 120 H880"/><path d="M980 120 H1000"/><path d="M1100 120 H1120"/>
+  </g>
+  <rect x="48" y="188" width="1184" height="56" rx="10" fill="#f0fae8" stroke="#c5e39b"/>
+  <text x="72" y="212" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#3d6b00">Augment · stratified sampling · TTA D4</text>
+  <text x="72" y="230" font-family="Inter, sans-serif" font-size="9" fill="#1e2124">agroguard/satellite/flood — optional pip extra [satellite], CI stays lightweight without torch</text>
+  <rect x="48" y="256" width="1184" height="56" rx="10" fill="#f7f7f7" stroke="#dddddd"/>
+  <text x="72" y="280" font-family="Inter, sans-serif" font-size="10" fill="#1e2124">UI strip: VV | VH | Combined polarimetry | mask | probability map → command center + DESIGN-NVIDIA vitrine</text>
+  <text x="640" y="326" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#aaaaaa">References: bit.ly/etci-code · Sen1Floods11 · notebooks/flood_sample.ipynb</text>
+</svg>
